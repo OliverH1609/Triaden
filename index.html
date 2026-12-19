@@ -164,7 +164,12 @@ main{padding-block:6px 8px;display:flex;flex-direction:column;gap:22px}
 .item{display:flex;align-items:center;gap:12px;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;min-width:0;box-shadow:var(--shadow)}
 .item .t{display:flex;flex-direction:column;min-width:0;flex:1}
 .item strong{font-weight:600;line-height:1.3}
-.item.urgent strong{color:var(--red)}
+.item.urgent strong{color:var(--fg)}
+.ug{display:inline-block;width:14px;height:13px;margin-right:6px;vertical-align:-1px;background:var(--red);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.fql.c-g,.fql.c-y,.fql.c-r{color:var(--fg)}
+.leg1{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--muted);margin:0 0 10px}
+.leg1 span{display:inline-flex;align-items:center;gap:5px}
+.leg1 .ofk{color:var(--fg-g)}
 .item .s{font-size:13.5px;color:var(--muted)}
 .tag{font:700 12px var(--fh);letter-spacing:.06em;color:var(--accent);background:var(--accent-bg);padding:3px 9px;border-radius:8px;white-space:nowrap}
 .tag.mut{color:var(--muted);background:var(--surface2)}
@@ -2802,12 +2807,15 @@ function exUrl(x){
 }
 
 /* ---------- Suche ---------- */
+function stripNeg(b){return String(b).replace(/(?:kein|keine|keiner|ohne|nicht)(?: |\/)\S+|afebril/g," ")}
 function tmS(q,blob){
+  if(!/(^| )(kein|keine|keiner|ohne|nicht|afebril)/.test(norm(q)))blob=stripNeg(blob);
   q=norm(q).trim();if(q.length<3)return false;
   var w=q.split(/\s+/).filter(function(x){return x.length>=3});if(!w.length)w=[q];
   var b=" "+blob;return w.every(function(x){return b.indexOf(" "+x)>-1});
 }
 function tm(q,blob){
+  if(!/(^| )(kein|keine|keiner|ohne|nicht|afebril)/.test(norm(q)))blob=stripNeg(blob);
   q=norm(q).trim();if(q.length<3)return false;
   var w=q.split(/\s+/).filter(function(x){return x.length>=3});
   if(!w.length)return blob.indexOf(q)>-1;
@@ -2843,7 +2851,7 @@ function FQR(d){var e=d._ep;return e?({g:0,y:1,r:2})[e[0]]:3}
 function ranked(toks){
   var out=[];
   all().forEach(function(d){var s=scoreOf(d,toks);if(s.sc>0)out.push({d:d,s:s})});
-  out.sort(function(a,b){return b.s.sc-a.s.sc||(b.d._u-a.d._u)||(FQR(a.d)-FQR(b.d))||a.d.n.localeCompare(b.d.n)});
+  out.sort(function(a,b){return b.s.sc-a.s.sc||(b.s.nh-a.s.nh)||(b.d._u-a.d._u)||(FQR(a.d)-FQR(b.d))||a.d.n.localeCompare(b.d.n)});
   return out;
 }
 function toksHas(x){var n=norm(x);return _tk.some(function(q){return tm(q,n)})}
@@ -2891,13 +2899,14 @@ function meta(d){if(d._gi===0&&d._u)return d.eig?esc(eigS(d.eig)):"";return '<i 
 function chipRow(arr,cls,attr,plus){
   return arr.map(function(x){return '<button class="chip '+cls+'" '+attr+'="'+esc(x)+'">'+(plus?"+ ":"")+esc(x)+'</button>'}).join("");
 }
+function ugMark(d){return d._u?'<i class="ug" role="img" aria-label="Notfall" title="Notfall"></i>':""}
 function itemHTML(d,tag){
-  return '<button class="item'+(d._u?" urgent":"")+'" data-open="'+esc(d.id)+'"><i class="dot g'+d._gi+'"></i><span class="t"><strong>'+mpMark(d)+esc(d.n)+ofPill(d,true)+'</strong><span class="s">'+
+  return '<button class="item'+(d._u?" urgent":"")+'" data-open="'+esc(d.id)+'"><i class="dot g'+d._gi+'"></i><span class="t"><strong>'+ugMark(d)+mpMark(d)+esc(d.n)+ofPill(d,true)+'</strong><span class="s">'+
     esc(d._t.map(function(x){return x.t}).join(" · "))+'</span></span>'+(d._ep?'<span class="fql c-'+d._ep[0]+'"><i class="fqd c-'+d._ep[0]+'" aria-hidden="true"></i>'+FQ[d._ep[0]]+'</span>':"")+'<span class="tag'+(tag?" mut":"")+'">'+esc(tag||acr(d).split(" ")[0])+'</span></button>';
 }
 function compactHTML(r){
   var d=r.d,fq=d._ep?FQ[d._ep[0]]:"";
-  return '<button class="item'+(d._u?" urgent":"")+'" data-open="'+esc(d.id)+'"><i class="dot g'+d._gi+'"></i><span class="t"><strong>'+mpMark(d)+esc(d.n)+ofPill(d,true)+'</strong><span class="s">'+esc(d._t.map(function(x){return x.t}).join(" · "))+'</span></span>'+
+  return '<button class="item'+(d._u?" urgent":"")+'" data-open="'+esc(d.id)+'"><i class="dot g'+d._gi+'"></i><span class="t"><strong>'+ugMark(d)+mpMark(d)+esc(d.n)+ofPill(d,true)+'</strong><span class="s">'+esc(d._t.map(function(x){return x.t}).join(" · "))+'</span></span>'+
     (d._ep?'<span class="fql c-'+d._ep[0]+'"><i class="fqd c-'+d._ep[0]+'" aria-hidden="true"></i>'+fq+'</span>':"")+'<span class="ratio'+(r.s.nh===d.t.length?" full":"")+'">'+r.s.nh+' von '+d.t.length+'</span></button>';
 }
 function cardHTML(r){
@@ -2967,8 +2976,8 @@ function renderSearch(){
   if(!res.length){
     h+=favOnly?'<div class="empty"><p>Keine Favoriten unter den Treffern. Tippe oben auf „Nur Favoriten“, um alle Treffer zu sehen.</p></div>':'<div class="empty"><p>Keine passende Trias gefunden. Prüfe die Schreibweise oder lege eine neue Trias an.</p><button class="btn sec" data-newform="1">Neue Trias anlegen</button></div>';
   }else{
-    var nCards=res.length>3?3:res.length;
-    h+='<section><p class="lbl">'+res.length+' mögliche Diagnose'+(res.length===1?"":"n")+'</p><div class="list">'+res.slice(0,nCards).map(cardHTML).join("")+'</div></section>';
+    var nCards=0;while(nCards<3&&nCards<res.length&&(nCards===0||res[nCards].s.nh>=2))nCards++;
+    h+='<section><p class="lbl">'+res.length+' mögliche Diagnose'+(res.length===1?"":"n")+'</p><p class="leg1" aria-label="Legende"><span><i class="fqd c-g"></i>häufig</span><span><i class="fqd c-y"></i>selten</span><span><i class="fqd c-r"></i>sehr selten</span><span><span class="ofk ic">'+OKSVG+'</span>offizielle Trias</span></p><div class="list">'+res.slice(0,nCards).map(cardHTML).join("")+'</div></section>';
     if(res.length>nCards)h+='<section><p class="lbl">Weitere Treffer · '+(res.length-nCards)+'</p><div class="list">'+res.slice(nCards).map(compactHTML).join("")+'</div></section>';
   }
   $("#main").innerHTML=h+DISC;
@@ -2979,7 +2988,7 @@ function byName(a,b){return a.n.localeCompare(b.n)}
 function renderLib(){
   var act=(libFilter!=="all"&&libFilter!=="urgent"&&libFilter!=="fav");
   function opt(v,t){return '<option value="'+v+'"'+(libFilter===v?" selected":"")+'>'+esc(t)+'</option>'}
-  var og1=GROUPS.map(function(g,i){return i?opt(i,g):""}).join("");
+  var og1=GROUPS.map(function(g,i){return opt(i,g)}).join("");
   var og2=opt("off","Offizielle Trias")+opt("mp","Meldepflichtig")+(custom.length?opt("own","Eigene"):"");
   var og3=opt("fq-g","Häufig")+opt("fq-y","Selten")+opt("fq-r","Sehr selten");
   var h=favChip()+'<div class="seg fbar"><button class="chip ghost'+(libFilter==="all"?" on":"")+'" data-lf="all">Alle</button><button class="chip red'+(libFilter==="urgent"?" on":"")+'" data-lf="urgent">Notfälle</button>'+
@@ -3119,7 +3128,7 @@ function showCard(id,tab){
       return '<div class="sign'+(on?" on":"")+'"><span class="num">'+(on?"✓":i+1)+'</span><span class="st"><b>'+esc(it.t)+'</b><i>'+esc(it.k)+'</i></span><a class="ext" href="'+esc(fxUrl(fxName(it.t)))+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(it.t)+' im DocCheck Flexikon öffnen (extern, online)" title="DocCheck Flexikon (extern)">'+IC.ext+'</a></div>';
     }).join("");
     body+=shortDescHTML(d)+
-      '<section><p class="lbl">Trias · Symbol rechts öffnet DocCheck Flexikon (extern, online)</p><div class="signs">'+signs+'</div></section>'+
+      '<section><p class="lbl">Trias</p><div class="signs">'+signs+'</div></section>'+
       (d.m&&d.m[0]?'<div class="mnemonic"><p class="lb">Eselsbrücke</p><div class="big">'+esc(d.m[0])+'</div>'+(d.m[1]?'<p class="exp">'+esc(d.m[1])+'</p>':"")+'</div>':"")+
       epiHTML(d)+
       (d.f&&d.f.length?'<section><p class="lbl">Schaubild</p><ol class="flow">'+d.f.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ol></section>':"")+
@@ -3165,7 +3174,7 @@ function showForm(id){
     '<div class="fc"><h3>Grunddaten</h3>'+
     '<label>Diagnose<input type="text" id="fn" value="'+esc(d?d.n:"")+'" placeholder="z. B. Herzbeuteltamponade" autocomplete="off"></label>'+
     '<label>Fachgebiet<select id="fg">'+opts+'</select></label>'+
-    '<label class="ck">Als Notfall kennzeichnen (rot)<input type="checkbox" id="fu"'+(d&&d._u?" checked":"")+'></label></div>'+
+    '<label class="ck">Als Notfall kennzeichnen (Warndreieck)<input type="checkbox" id="fu"'+(d&&d._u?" checked":"")+'></label></div>'+
     '<div class="fc"><h3>Trias</h3><p class="sub">Mindestens zwei Zeichen.</p><div id="rows">'+rows+'</div>'+
     '<button type="button" class="btn sec" data-addrow="1">+ Weiteres Zeichen</button></div>'+
     '<details class="fc"'+(d&&(d.m||d.d||d.eig)?" open":"")+'><summary>Lernhilfe und Details (optional)</summary><div style="display:flex;flex-direction:column;gap:14px">'+
