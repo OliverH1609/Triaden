@@ -309,6 +309,15 @@ details.fc[open] summary{margin-bottom:14px}
 .sugs{flex-wrap:wrap;gap:8px}.sugs:not(.all)>.chip:nth-child(n+3){display:none}.sugs .chip{white-space:normal;min-height:48px;font-size:14px;padding:8px 11px}.sugs .more{min-height:48px;padding-inline:4px}
 .qc{width:48px;height:48px;right:2px}.sb input{padding-right:56px}
 .pat{padding-block:0}.pat summary{min-height:48px;align-items:center}.pat[open]{padding-bottom:10px}
+/* Bewegung (Test) */
+.chip,.btn,.ib,.card,.tile2,.item,.sign,.linkbtn,.bb{transition:transform 160ms cubic-bezier(0.23,1,0.32,1)}
+.chip:active,.btn:active,.ib:active,.linkbtn:active,.bb:active{transform:scale(.97)}
+.card:active,.tile2:active,.item:active,.sign:active{transform:scale(.98)}
+#sheet,#toast{transition:opacity 200ms cubic-bezier(0.23,1,0.32,1),transform 250ms cubic-bezier(0.32,0.72,0,1),display 250ms allow-discrete}
+#sheet[hidden]{opacity:0;transform:translateY(24px);pointer-events:none}
+#toast[hidden]{opacity:0;transform:translate(-50%,12px)}
+@starting-style{#sheet:not([hidden]){opacity:0;transform:translateY(24px)}#toast:not([hidden]){opacity:0;transform:translate(-50%,12px)}}
+@media (prefers-reduced-motion:reduce){.chip,.btn,.ib,.card,.tile2,.item,.sign,.linkbtn,.bb,#sheet,#toast{transition:none}.chip:active,.btn:active,.ib:active,.linkbtn:active,.bb:active,.card:active,.tile2:active,.item:active,.sign:active{transform:none}}
 </style>
 
 <div class="wrap">
