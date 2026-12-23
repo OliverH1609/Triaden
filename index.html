@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Triaden App</title><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22%230e7c70%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2228%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M256%20120%20L136%20340%20H376%20Z%22/%3E%3C/g%3E%3Cg%20fill%3D%22%23fff%22%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22120%22%20r%3D%2230%22/%3E%3Ccircle%20cx%3D%22136%22%20cy%3D%22340%22%20r%3D%2230%22/%3E%3Ccircle%20cx%3D%22376%22%20cy%3D%22340%22%20r%3D%2230%22/%3E%3C/g%3E%3C/svg%3E"><link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22%230e7c70%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2228%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M256%20120%20L136%20340%20H376%20Z%22/%3E%3C/g%3E%3Cg%20fill%3D%22%23fff%22%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22120%22%20r%3D%2230%22/%3E%3Ccircle%20cx%3D%22136%22%20cy%3D%22340%22%20r%3D%2230%22/%3E%3Ccircle%20cx%3D%22376%22%20cy%3D%22340%22%20r%3D%2230%22/%3E%3C/g%3E%3C/svg%3E"><link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22Triaden%20App%22%2C%20%22short_name%22%3A%20%22Triaden%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22background_color%22%3A%20%22%230a1017%22%2C%20%22theme_color%22%3A%20%22%230e7c70%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage/svg%2Bxml%2C%253Csvg%2520xmlns%253D%2522http%253A//www.w3.org/2000/svg%2522%2520viewBox%253D%25220%25200%2520512%2520512%2522%253E%253Crect%2520width%253D%2522512%2522%2520height%253D%2522512%2522%2520rx%253D%2522112%2522%2520fill%253D%2522%25230e7c70%2522/%253E%253Cg%2520fill%253D%2522none%2522%2520stroke%253D%2522%2523fff%2522%2520stroke-width%253D%252228%2522%2520stroke-linecap%253D%2522round%2522%2520stroke-linejoin%253D%2522round%2522%253E%253Cpath%2520d%253D%2522M256%2520120%2520L136%2520340%2520H376%2520Z%2522/%253E%253C/g%253E%253Cg%2520fill%253D%2522%2523fff%2522%253E%253Ccircle%2520cx%253D%2522256%2522%2520cy%253D%2522120%2522%2520r%253D%252230%2522/%253E%253Ccircle%2520cx%253D%2522136%2522%2520cy%253D%2522340%2522%2520r%253D%252230%2522/%253E%253Ccircle%2520cx%253D%2522376%2522%2520cy%253D%2522340%2522%2520r%253D%252230%2522/%253E%253C/g%253E%253C/svg%253E%22%2C%20%22sizes%22%3A%20%22512x512%22%2C%20%22type%22%3A%20%22image/svg%2Bxml%22%2C%20%22purpose%22%3A%20%22any%22%7D%5D%7D">
+<title>Triaden App</title>
 <meta name="theme-color" content="#0e7c70">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="color-scheme" content="light dark">
-
-
-
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}</style>
 </head>
 <body>
@@ -306,18 +306,6 @@ details.fc[open] summary{margin-bottom:14px}
 .err{color:var(--red);font-size:14px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:500;z-index:90;max-width:90%;text-align:center}
 @media (max-width:380px){.stats{grid-template-columns:1fr 1fr}}
-.sugs{flex-wrap:wrap;gap:8px}.sugs:not(.all)>.chip:nth-child(n+3){display:none}.sugs .chip{white-space:normal;min-height:48px;font-size:14px;padding:8px 11px}.sugs .more{min-height:48px;padding-inline:4px}
-.qc{width:48px;height:48px;right:2px}.sb input{padding-right:56px}
-.pat{padding-block:0}.pat summary{min-height:48px;align-items:center}.pat[open]{padding-bottom:10px}
-/* Bewegung (Test) */
-.chip,.btn,.ib,.card,.tile2,.item,.sign,.linkbtn,.bb{transition:transform 160ms cubic-bezier(0.23,1,0.32,1)}
-.chip:active,.btn:active,.ib:active,.linkbtn:active,.bb:active{transform:scale(.97)}
-.card:active,.tile2:active,.item:active,.sign:active{transform:scale(.98)}
-#sheet,#toast{transition:opacity 200ms cubic-bezier(0.23,1,0.32,1),transform 250ms cubic-bezier(0.32,0.72,0,1),display 250ms allow-discrete}
-#sheet[hidden]{opacity:0;transform:translateY(24px);pointer-events:none}
-#toast[hidden]{opacity:0;transform:translate(-50%,12px)}
-@starting-style{#sheet:not([hidden]){opacity:0;transform:translateY(24px)}#toast:not([hidden]){opacity:0;transform:translate(-50%,12px)}}
-@media (prefers-reduced-motion:reduce){.chip,.btn,.ib,.card,.tile2,.item,.sign,.linkbtn,.bb,#sheet,#toast{transition:none}.chip:active,.btn:active,.ib:active,.linkbtn:active,.bb:active,.card:active,.tile2:active,.item:active,.sign:active{transform:none}}
 </style>
 
 <div class="wrap">
@@ -334,7 +322,7 @@ details.fc[open] summary{margin-bottom:14px}
         <button class="qc" id="qc" data-clearq="1" aria-label="Eingabe löschen" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
       <p class="hint">Mehrere Zeichen mit Komma oder Enter trennen, z. B. Miosis, Halsvenen dick</p>
-      <details class="pat" id="patbox"><summary id="patsum"></summary><div class="pbody"><div class="pg"><label class="pl" for="pa">Alter (Jahre)</label><input id="pa" type="number" inputmode="numeric" min="0" max="120" placeholder="–" aria-label="Alter in Jahren"></div><div class="pg"><span class="pl">Geschlecht (bio.)</span><div class="sg" id="psx"></div></div><div class="pg" id="ppg" hidden><span class="pl">Schwanger</span><div class="sg" id="ppr"></div></div><div class="pg"><span class="pl">Nach Alter/Geschlecht sortieren</span><div class="sg" id="pof"></div></div></div></div></details>
+      <details class="pat" id="patbox"><summary id="patsum"></summary><div class="pbody"><div class="pg"><label class="pl" for="pa">Alter (Jahre)</label><input id="pa" type="number" inputmode="numeric" min="0" max="120" placeholder="–" aria-label="Alter in Jahren"></div><div class="pg"><span class="pl">Geschlecht (bio.)</span><div class="sg" id="psx"></div></div><div class="pg" id="ppg" hidden><span class="pl">Schwanger</span><div class="sg" id="ppr"></div></div><div class="pg"><span class="pl">Gewichtung</span><div class="sg" id="pof"></div></div></div></div></details>
     </div>
     <div id="fbox" hidden>
       <div class="sb">
@@ -3359,7 +3347,7 @@ function renderSearch(){
   var top=res.filter(function(r){return r.s.nh>0&&!(r.a&&r.a.gate)}).slice(0,3),sug=[],seen={};
   top.forEach(function(r){r.d._t.forEach(function(it,i){if(!r.s.hit[i]&&!seen[norm(it.t)]){seen[norm(it.t)]=1;sug.push(it.t)}})});
   top.forEach(function(r){r.d.e.slice(0,2).forEach(function(x){if(!seen[norm(x)]&&!toksHas(x)){seen[norm(x)]=1;sug.push(x)}})});
-  if(sug.length)h+='<section><p class="lbl">Worauf als Nächstes achten</p><div class="row sugs">'+chipRow(sug.slice(0,10),"sug","data-add",1)+(sug.length>2?'<button class="linkbtn more" data-more="1">mehr ('+(Math.min(sug.length,10)-2)+')</button>':"")+'</div></section>';
+  if(sug.length)h+='<section><p class="lbl">Worauf als Nächstes achten</p><div class="row scroll">'+chipRow(sug.slice(0,10),"sug","data-add",1)+'</div></section>';
   h=favChip()+h;
   if(!res.length){
     h+=favOnly?'<div class="empty"><p>Keine Favoriten unter den Treffern. Tippe oben auf „Nur Favoriten“, um alle Treffer zu sehen.</p></div>':'<div class="empty"><p>Keine passende Trias gefunden. Prüfe die Schreibweise oder lege eine neue Trias an.</p><button class="btn sec" data-newform="1">Neue Trias anlegen</button></div>';
@@ -3596,7 +3584,7 @@ document.addEventListener("click",function(e){
   }
 });
 var q=$("#q");
-(function(){var pa=$("#pa");if(pa.value===""&&pat.age!==null)pa.value=pat.age;renderPat();
+(function(){var pa=$("#pa");if(pa.value===""&&pat.age!==null)pa.value=pat.age;renderPat();if(!patActive()&&!pat.off)$("#patbox").open=true;
   pa.addEventListener("input",function(){var v=parseInt(pa.value,10);pat.age=(isNaN(v)||v<0||v>120)?null:v;savePat();renderPat();renderSearch()})})();
 q.addEventListener("input",function(){
   if(/[,;]$/.test(q.value)){commit();return}
@@ -3730,28 +3718,15 @@ function pdfFit(d){
   for(var sc=1;sc>=0.66;sc-=0.04){r=pdfBuild(d,sc);if(r.bottom<=198.5)return r}
   return r;
 }
-var DL=(window.claude&&typeof window.claude.use==="function")?window.claude.use("downloads").catch(function(){return null}):Promise.resolve(null);
-function saveFile(name,blob){
-  DL.then(function(dl){
-    if(dl){
-      return dl.save({filename:name,data:blob}).then(function(){toast("PDF (DIN A5) gespeichert: "+name)},function(e){
-        var c=e&&e.code;
-        toast(c==="declined"?"PDF-Download abgebrochen":c==="rate_limited"?"Bitte kurz warten und erneut tippen":c==="host_unavailable"?"Hier nicht speicherbar: App im Browser öffnen":"PDF-Download hier nicht möglich");
-      });
-    }
-    if(window.claude){toast("PDF-Download in dieser Ansicht nicht verfügbar");return}
-    var url=URL.createObjectURL(blob),a=document.createElement("a");
-    a.href=url;a.download=name;document.body.appendChild(a);a.click();
-    setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url)},4000);
-    toast("PDF (DIN A5) gespeichert: "+name);
-  });
-}
 function exportPdf(id){
   var d=byId(id);if(!d)return;
   if(!window.jspdf||!window.jspdf.jsPDF){toast("PDF-Modul nicht geladen");return}
   try{
     var r=pdfFit(d),name="Triade_"+norm(d.n).replace(/\(.*$/,"").trim().replace(/[^a-z0-9]+/g,"_").replace(/^_+|_+$/g,"")+".pdf";
-    saveFile(name,r.doc.output("blob"));
+    var url=URL.createObjectURL(r.doc.output("blob")),a=document.createElement("a");
+    a.href=url;a.download=name;document.body.appendChild(a);a.click();
+    setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url)},4000);
+    toast("PDF (DIN A5) gespeichert: "+name);
   }catch(e){toast("PDF-Erstellung nicht möglich")}
 }
 
@@ -3777,9 +3752,8 @@ function exportPdf(id){
 window.addEventListener("hashchange",function(){if(location.hash!=="#karte")$("#sheet").hidden=true});
 try{if(location.hash==="#karte")history.replaceState(null,"",location.pathname+location.search)}catch(e){}
 render();
-document.addEventListener("click",function(e){var b=e.target.closest("[data-more]");if(b){b.parentNode.classList.add("all");b.remove()}});
 </script>
 
-
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
 </body>
 </html>
