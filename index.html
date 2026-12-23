@@ -3448,7 +3448,7 @@ function wbRe(){
   WRE=ks.length?new RegExp("(?<![A-Za-zÄÖÜäöüß])("+ks.join("|")+")([A-Za-zäöüß]{0,7})(?![A-Za-zÄÖÜäöüß])","gi"):null;
   return WRE;
 }
-function gl(h){
+function gl(h,inA){
   var re=wbRe();if(!re||!h)return h;
   var dict=wbDict(),depth=0;
   return String(h).split(/(<[^>]*>)/).map(function(p){
@@ -3456,7 +3456,7 @@ function gl(h){
       if(/^<a[\s>]/i.test(p))depth++;else if(/^<\/a>/i.test(p))depth=Math.max(0,depth-1);
       return p;
     }
-    if(depth)return p;
+    if(depth&&!inA)return p;
     re.lastIndex=0;
     return p.replace(re,function(m,a){
       var k=wbKey(a);
@@ -3604,7 +3604,7 @@ function showCard(id,tab){
       epiHTML(d)+
       '<section><p class="lbl">Trias · antippen für DocCheck Flexikon</p><div class="signs">'+signs+'</div></section>'+
       (d.f&&d.f.length?'<section><p class="lbl">Schaubild</p><ol class="flow">'+d.f.map(function(x){return '<li>'+gl(esc(x))+'</li>'}).join("")+'</ol></section>':"")+
-      (d.e.length?'<section><p class="lbl">Weitere Zeichen zum Beobachten</p><div class="row">'+d.e.map(function(x){return '<a class="chip ghost" href="'+esc(exUrl(x))+'" target="_blank" rel="noopener noreferrer">'+esc(x)+' ↗</a>'}).join("")+'</div></section>':"");
+      (d.e.length?'<section><p class="lbl">Weitere Zeichen zum Beobachten</p><div class="row">'+d.e.map(function(x){return '<a class="chip ghost" href="'+esc(exUrl(x))+'" target="_blank" rel="noopener noreferrer">'+gl(esc(x),1)+' ↗</a>'}).join("")+'</div></section>':"");
   }else{
     [[d.ms?"Kurzbeschreibung (MSD Manual)":"Definition und Pathophysiologie",d.d],["Diagnostik",d.x],["Therapie",d.th]].forEach(function(p,i){if(p[1]){body+='<div class="kb"><h3>'+p[0]+'</h3><p>'+gl(lk(p[1]))+'</p></div>';if(i===0&&d.ms)body+='<p class="fl"><a href="'+esc(d.ms[2])+'" target="_blank" rel="noopener noreferrer">Quelle: MSD Manual Profi – '+esc(d.ms[1])+(d.ms[3]?" (Oberkapitel)":"")+' ↗</a></p>'}});
     if(d.mk)body+='<div class="merke"><h3>Merke</h3><p>'+gl(lk(d.mk))+'</p></div>';
