@@ -116,6 +116,8 @@ h1,h2,h3,p{margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0;text-align:inherit}
 a{color:var(--accent)}
+a.fxa{padding:0 2px;margin-left:2px;font-weight:700;text-decoration:none}
+.chipw .gw{cursor:help}
 a.gl{text-decoration:underline dotted;text-underline-offset:3px;font-weight:500}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 svg{display:block}
@@ -507,7 +509,7 @@ button.logo i{display:block;width:100%;height:100%;background:url(data:image/jpe
       <p class="hint">Mehrere Zeichen mit Komma oder Enter trennen, z. B. Miosis, Halsvenen dick</p>
       <div class="swrow"><span class="swl">Alter und Geschlecht berücksichtigen</span><span class="swv" id="swv-pat">Aus</span><button type="button" class="sw" id="sw-pat" data-sw="pat" role="switch" aria-checked="false" aria-label="Alter und Geschlecht berücksichtigen"><i></i></button></div>
       <div class="swrow"><span class="swl">Verlinkungen (Flexikon, MSD, Tests)</span><span class="swv" id="swv-lk">An</span><button type="button" class="sw" id="sw-lk" data-sw="lk" role="switch" aria-checked="true" aria-label="Verlinkungen anzeigen"><i></i></button></div>
-      <p class="hint" style="text-align:right;margin:0 0 6px;font-size:11px">App-Version v137 · Daten: <span id="sbinfo">eingebaut</span></p>
+      <p class="hint" style="text-align:right;margin:0 0 6px;font-size:11px">App-Version v139 · Daten: <span id="sbinfo">eingebaut</span></p>
 <details class="dis" id="disc"><summary>Über diese App · Hinweis · Impressum</summary><div class="db">
 <h4>Worum geht es?</h4>
 <p>Die App ist eine Lernkarten- und Denkanstoss-Sammlung für den <b>Akutbereich der Erwachsenenmedizin</b>. Sie hilft, wenn man bei nicht alltäglichen medizinischen Herausforderungen „auf dem Schlauch steht“: Aus Leitzeichen werden mögliche Diagnosen und Differenzialdiagnosen vorgeschlagen, kompakt als Lernkarte mit Schaubild.</p>
@@ -4845,13 +4847,13 @@ function showCard(id,tab){
   if(cardTab==="ueb"){
     var signs=d._t.map(function(it,i){
       var on=toks.some(function(q){return tm(q,it.b)});
-      var fu=esc(fxUrl(fxName(it.t)));return '<div class="sign'+(on?" on":"")+'"><span class="num">'+(on?"✓":i+1)+'</span><span class="st"><b><a class="sl" href="'+fu+'" target="_blank" rel="noopener noreferrer">'+esc(it.t)+'</a></b><i>'+gl(esc(it.k))+'</i></span><a class="ext" href="'+fu+'" target="_blank" rel="noopener noreferrer" aria-label="DocCheck Flexikon: '+esc(it.t)+'">'+IC.ext+'</a></div>';
+      var fu=esc(fxUrl(fxName(it.t)));return '<div class="sign'+(on?" on":"")+'"><span class="num">'+(on?"✓":i+1)+'</span><span class="st"><b>'+(function(){var g=gl(esc(it.t),1);return g.indexOf('class="gw"')<0?'<a class="sl" href="'+fu+'" target="_blank" rel="noopener noreferrer">'+esc(it.t)+'</a>':'<span class="slw">'+g+'</span> <a class="fxa" href="'+fu+'" target="_blank" rel="noopener noreferrer" aria-label="Im Flexikon öffnen" title="Im Flexikon öffnen">↗</a>'})()+'</b><i>'+gl(esc(it.k))+'</i></span><a class="ext" href="'+fu+'" target="_blank" rel="noopener noreferrer" aria-label="DocCheck Flexikon: '+esc(it.t)+'">'+IC.ext+'</a></div>';
     }).join("");
     body+=(d.m&&d.m[0]?'<div class="mnemonic"><p class="lb">Eselsbrücke</p><div class="big">'+esc(d.m[0])+'</div>'+(d.m[1]?'<p class="exp">'+gl(esc(d.m[1]))+'</p>':"")+'</div>':"")+
       epiHTML(d)+trvHTML(id)+
       '<section><p class="lbl">'+(d.t.length>4?"Pentade":d.t.length>3?"Tetrade":"Trias")+'<span class="lkh"> · Überschrift oder Pfeil antippen für DocCheck Flexikon</span></p><div class="signs">'+signs+'</div></section>'+
       (d.f&&d.f.length?'<section><p class="lbl">Schaubild</p><ol class="flow">'+d.f.map(function(x){return '<li>'+gl(esc(x))+'</li>'}).join("")+'</ol></section>':"")+
-      (d.e.length?'<section><p class="lbl">Weitere Zeichen zum Beobachten</p><div class="row">'+d.e.map(function(x){return '<a class="chip ghost" href="'+esc(exUrl(x))+'" target="_blank" rel="noopener noreferrer">'+gl(esc(x),1)+' ↗</a>'}).join("")+'</div></section>':"");
+      (d.e.length?'<section><p class="lbl">Weitere Zeichen zum Beobachten</p><div class="row">'+d.e.map(function(x){var g=gl(esc(x),1),u=esc(exUrl(x));if(g.indexOf('class="gw"')<0)return '<a class="chip ghost" href="'+u+'" target="_blank" rel="noopener noreferrer">'+g+' ↗</a>';return '<span class="chip ghost chipw">'+g+' <a class="fxa" href="'+u+'" target="_blank" rel="noopener noreferrer" aria-label="Im Flexikon öffnen" title="Im Flexikon öffnen">↗</a></span>'}).join("")+'</div></section>':"");
   }else{
     body+=kbHTML(d);
     if(!body)body='<div class="empty"><p>Für diesen Eintrag sind noch keine Details hinterlegt.</p><button class="btn sec" data-edit="'+esc(id)+'">Details ergänzen</button></div>';
