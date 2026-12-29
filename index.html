@@ -457,7 +457,7 @@ button.logo i{display:block;width:100%;height:100%;background:url(data:image/jpe
       <p class="hint">Mehrere Zeichen mit Komma oder Enter trennen, z. B. Miosis, Halsvenen dick</p>
       <div class="swrow"><span class="swl">Alter und Geschlecht berücksichtigen</span><span class="swv" id="swv-pat">Aus</span><button type="button" class="sw" id="sw-pat" data-sw="pat" role="switch" aria-checked="false" aria-label="Alter und Geschlecht berücksichtigen"><i></i></button></div>
       <div class="swrow"><span class="swl">Verlinkungen (Flexikon, MSD, Tests)</span><span class="swv" id="swv-lk">An</span><button type="button" class="sw" id="sw-lk" data-sw="lk" role="switch" aria-checked="true" aria-label="Verlinkungen anzeigen"><i></i></button></div>
-      <p class="hint" style="text-align:right;margin:0 0 6px;font-size:11px">App-Version v123 · Daten: <span id="sbinfo">eingebaut</span></p>
+      <p class="hint" style="text-align:right;margin:0 0 6px;font-size:11px">App-Version v124 · Daten: <span id="sbinfo">eingebaut</span></p>
       <details class="pat" id="patbox" hidden><summary id="patsum"></summary><div class="pbody"><div class="pg"><label class="pl" for="pa">Alter (Jahre)</label><input id="pa" type="number" inputmode="numeric" min="0" max="120" placeholder="–" aria-label="Alter in Jahren"></div><div class="pg"><span class="pl">Geschlecht (bio.)</span><div class="sg" id="psx"></div></div><div class="pg" id="ppg" hidden><span class="pl">Schwanger</span><div class="sg" id="ppr"></div></div></div></div></details>
     </div>
     <div id="fbox" hidden>
@@ -3593,7 +3593,7 @@ function lk(t){
 }
 var GLRE=null;
 function fxUrl(n){var k=fxKey(n);if(FXV[k])return "https://flexikon.doccheck.com/de/"+FXV[k];if(FXU[k])return fxSearch(k);return "https://flexikon.doccheck.com/de/"+encodeURIComponent(String(n).replace(/ /g,"_"))}
-function fxSearch(n){return "https://www.google.com/search?q="+encodeURIComponent("site:flexikon.doccheck.com "+n)}
+function fxSearch(n){return "https://flexikon.doccheck.com/de/index.php?title=Spezial:Suche&go=Go&search="+encodeURIComponent(n)}
 function exUrl(x){
   var c=String(x).replace(/\s*\(.*?\)\s*/g," ").replace(/[↑↓]/g,"").replace(/\s+/g," ").trim();
   if(FXV[fxKey(x)])return fxUrl(x);
