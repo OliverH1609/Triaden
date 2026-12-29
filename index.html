@@ -54,6 +54,7 @@
 .trvres{margin-top:8px;padding:10px 12px;border-radius:10px;font-size:13.5px;line-height:1.45}
 .trvres.pos{background:var(--fg-yb);color:var(--fg-y);border:1px solid var(--fq-y)}
 .trvres.neg{background:var(--surface2);color:var(--muted)}
+.trvdel{font:700 12.5px var(--f);min-height:36px;padding:0 12px;margin-left:8px;border-radius:999px;border:1px solid var(--red);background:var(--red-bg);color:var(--red);cursor:pointer}.trvres .trvdel{margin:8px 0 0}
 .trvb{font-style:normal;margin-right:4px;color:var(--tn)}
 
 </style>
@@ -502,7 +503,7 @@ button.logo i{display:block;width:100%;height:100%;background:url(data:image/jpe
       <p class="hint">Mehrere Zeichen mit Komma oder Enter trennen, z. B. Miosis, Halsvenen dick</p>
       <div class="swrow"><span class="swl">Alter und Geschlecht berücksichtigen</span><span class="swv" id="swv-pat">Aus</span><button type="button" class="sw" id="sw-pat" data-sw="pat" role="switch" aria-checked="false" aria-label="Alter und Geschlecht berücksichtigen"><i></i></button></div>
       <div class="swrow"><span class="swl">Verlinkungen (Flexikon, MSD, Tests)</span><span class="swv" id="swv-lk">An</span><button type="button" class="sw" id="sw-lk" data-sw="lk" role="switch" aria-checked="true" aria-label="Verlinkungen anzeigen"><i></i></button></div>
-      <p class="hint" style="text-align:right;margin:0 0 6px;font-size:11px">App-Version v133 · Daten: <span id="sbinfo">eingebaut</span></p>
+      <p class="hint" style="text-align:right;margin:0 0 6px;font-size:11px">App-Version v134 · Daten: <span id="sbinfo">eingebaut</span></p>
 <details class="dis" id="disc"><summary>Über diese App · Hinweis · Impressum</summary><div class="db">
 <h4>Worum geht es?</h4>
 <p>Die App ist eine Lernkarten- und Denkanstoss-Sammlung für den <b>Akutbereich der Erwachsenenmedizin</b>. Sie hilft, wenn man bei nicht alltäglichen medizinischen Herausforderungen „auf dem Schlauch steht“: Aus Leitzeichen werden mögliche Diagnosen und Differenzialdiagnosen vorgeschlagen, kompakt als Lernkarte mit Schaubild.</p>
@@ -4192,7 +4193,7 @@ function trvOf(id){return TRV[id]||TRV[(typeof FAMOF!=="undefined"&&FAMOF[id])||
 function trvFlag(cc){return String.fromCodePoint(127397+cc.charCodeAt(0),127397+cc.charCodeAt(1))}
 function trvHits(id){var t=trvOf(id);if(!t)return [];return Object.keys(TS.sel).filter(function(c){return t.c.indexOf(c)>=0})}
 function trvBadge(id){return trvHits(id).length?'<i class="trvb" title="Reiseanamnese: Endemiegebiet bereist">✈</i>':""}
-function trvSum(){var n=Object.keys(TS.sel).length;return '<span>✈ Reiseanamnese · letzte 6 Monate</span><span class="trvc">'+(n?n+" "+(n===1?"Land":"Länder"):"Länder wählen")+'</span>'}
+function trvSum(){var n=Object.keys(TS.sel).length;return '<span>✈ Reiseanamnese · letzte 6 Monate</span><span class="trvc">'+(n?n+" "+(n===1?"Land":"Länder"):"Länder wählen")+'</span>'+(n?'<button class="trvdel" data-trvx="1" aria-label="Reiseanamnese löschen">Löschen ✕</button>':"")}
 function trvBodyHTML(id){
   var t=trvOf(id),g=TRVC.filter(function(x){return x[0]===TS.c})[0]||TRVC[0];
   var rows=g[1].slice().sort(function(a,b){return a[2].localeCompare(b[2],"en")});
@@ -4213,8 +4214,8 @@ function trvRes(id){
   if(!n)return "";
   var h=trvHits(id);
   if(h.length){var hot=h.filter(function(c){return t.h.indexOf(c)>=0});
-    return '<div class="trvres pos"><b>✈ Reiseanamnese positiv:</b> '+h.map(function(c){return trvFlag(c)+" "+esc(trvNm(c))}).join(", ")+' (Endemiegebiet)'+(hot.length?'<br><b>Aktuell Ausbruchsgeschehen:</b> '+hot.map(function(c){return esc(trvNm(c))}).join(", "):"")+'</div>'}
-  return '<div class="trvres neg"><b>Kein bereistes Land im bekannten Endemiegebiet.</b> Transit, Kurzaufenthalte und aktuelle Ausbrüche trotzdem bedenken.</div>';
+    return '<div class="trvres pos"><b>✈ Reiseanamnese positiv:</b> '+h.map(function(c){return trvFlag(c)+" "+esc(trvNm(c))}).join(", ")+' (Endemiegebiet)'+(hot.length?'<br><b>Aktuell Ausbruchsgeschehen:</b> '+hot.map(function(c){return esc(trvNm(c))}).join(", "):"")+'<br><button class="trvdel" data-trvx="1">Reiseanamnese löschen ✕</button></div>'}
+  return '<div class="trvres neg"><b>Kein bereistes Land im bekannten Endemiegebiet.</b> Transit, Kurzaufenthalte und aktuelle Ausbrüche trotzdem bedenken.<br><button class="trvdel" data-trvx="1">Reiseanamnese löschen ✕</button></div>';
 }
 function trvHTML(id){
   if(!trvOf(id))return "";
