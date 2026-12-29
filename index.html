@@ -319,7 +319,10 @@ nav[data-open="1"] .sub{display:flex}
 .sign .st{display:flex;flex-direction:column;min-width:0;flex:1}
 .sign .st b{font-weight:600;overflow-wrap:anywhere}
 .sign .st i{font-style:normal;font-size:14px;color:var(--muted)}
-.sign .ext{color:var(--accent);flex:none}
+.sign .ext{color:var(--accent);flex:none;align-self:stretch;display:flex;align-items:center;padding:0 2px 0 10px;margin:-14px -16px -14px 0;padding-right:16px;text-decoration:none}
+.sign .st b a.sl{color:inherit;text-decoration:none}
+.sign .st b a.sl:active,.sign .ext:active{opacity:.6}
+.sign .st b a.sl:hover{text-decoration:underline}
 .sign .ext svg{width:18px;height:18px}
 .flow{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .flow li{position:relative;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:10px 14px;text-align:center;font-size:15px}
@@ -454,7 +457,7 @@ button.logo i{display:block;width:100%;height:100%;background:url(data:image/jpe
       <p class="hint">Mehrere Zeichen mit Komma oder Enter trennen, z. B. Miosis, Halsvenen dick</p>
       <div class="swrow"><span class="swl">Alter und Geschlecht berücksichtigen</span><span class="swv" id="swv-pat">Aus</span><button type="button" class="sw" id="sw-pat" data-sw="pat" role="switch" aria-checked="false" aria-label="Alter und Geschlecht berücksichtigen"><i></i></button></div>
       <div class="swrow"><span class="swl">Verlinkungen (Flexikon, MSD, Tests)</span><span class="swv" id="swv-lk">An</span><button type="button" class="sw" id="sw-lk" data-sw="lk" role="switch" aria-checked="true" aria-label="Verlinkungen anzeigen"><i></i></button></div>
-      <p class="hint" style="text-align:right;margin:0 0 6px;font-size:11px">App-Version v122 · Daten: <span id="sbinfo">eingebaut</span></p>
+      <p class="hint" style="text-align:right;margin:0 0 6px;font-size:11px">App-Version v123 · Daten: <span id="sbinfo">eingebaut</span></p>
       <details class="pat" id="patbox" hidden><summary id="patsum"></summary><div class="pbody"><div class="pg"><label class="pl" for="pa">Alter (Jahre)</label><input id="pa" type="number" inputmode="numeric" min="0" max="120" placeholder="–" aria-label="Alter in Jahren"></div><div class="pg"><span class="pl">Geschlecht (bio.)</span><div class="sg" id="psx"></div></div><div class="pg" id="ppg" hidden><span class="pl">Schwanger</span><div class="sg" id="ppr"></div></div></div></div></details>
     </div>
     <div id="fbox" hidden>
@@ -4438,11 +4441,11 @@ function showCard(id,tab){
   if(cardTab==="ueb"){
     var signs=d._t.map(function(it,i){
       var on=toks.some(function(q){return tm(q,it.b)});
-      return '<a class="sign'+(on?" on":"")+'" href="'+esc(fxUrl(fxName(it.t)))+'" target="_blank" rel="noopener noreferrer"><span class="num">'+(on?"✓":i+1)+'</span><span class="st"><b>'+gl(esc(it.t))+'</b><i>'+gl(esc(it.k))+'</i></span><span class="ext">'+IC.ext+'</span></a>';
+      var fu=esc(fxUrl(fxName(it.t)));return '<div class="sign'+(on?" on":"")+'"><span class="num">'+(on?"✓":i+1)+'</span><span class="st"><b><a class="sl" href="'+fu+'" target="_blank" rel="noopener noreferrer">'+esc(it.t)+'</a></b><i>'+gl(esc(it.k))+'</i></span><a class="ext" href="'+fu+'" target="_blank" rel="noopener noreferrer" aria-label="DocCheck Flexikon: '+esc(it.t)+'">'+IC.ext+'</a></div>';
     }).join("");
     body+=(d.m&&d.m[0]?'<div class="mnemonic"><p class="lb">Eselsbrücke</p><div class="big">'+esc(d.m[0])+'</div>'+(d.m[1]?'<p class="exp">'+gl(esc(d.m[1]))+'</p>':"")+'</div>':"")+
       epiHTML(d)+
-      '<section><p class="lbl">'+(d.t.length>4?"Pentade":d.t.length>3?"Tetrade":"Trias")+'<span class="lkh"> · antippen für DocCheck Flexikon</span></p><div class="signs">'+signs+'</div></section>'+
+      '<section><p class="lbl">'+(d.t.length>4?"Pentade":d.t.length>3?"Tetrade":"Trias")+'<span class="lkh"> · Überschrift oder Pfeil antippen für DocCheck Flexikon</span></p><div class="signs">'+signs+'</div></section>'+
       (d.f&&d.f.length?'<section><p class="lbl">Schaubild</p><ol class="flow">'+d.f.map(function(x){return '<li>'+gl(esc(x))+'</li>'}).join("")+'</ol></section>':"")+
       (d.e.length?'<section><p class="lbl">Weitere Zeichen zum Beobachten</p><div class="row">'+d.e.map(function(x){return '<a class="chip ghost" href="'+esc(exUrl(x))+'" target="_blank" rel="noopener noreferrer">'+gl(esc(x),1)+' ↗</a>'}).join("")+'</div></section>':"");
   }else{
