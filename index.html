@@ -11,7 +11,8 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}.sx-f,.sx-m{font-weight:700;font-size:150%;line-height:1}.sx-f{color:#f472b6}.sx-m{color:#5bb8ff}.sxd{margin-right:.35em}
+</style>
 <style>
 #az{position:fixed;right:2px;width:28px;z-index:30;display:flex;flex-direction:column;background:var(--surface);border-radius:14px;box-shadow:0 2px 10px rgba(13,27,58,.12);padding:4px 0;touch-action:none;user-select:none;-webkit-user-select:none}
 #az[hidden],#azb[hidden]{display:none}
@@ -457,7 +458,7 @@ button.logo i{display:block;width:100%;height:100%;background:url(data:image/jpe
       <p class="hint">Mehrere Zeichen mit Komma oder Enter trennen, z. B. Miosis, Halsvenen dick</p>
       <div class="swrow"><span class="swl">Alter und Geschlecht berücksichtigen</span><span class="swv" id="swv-pat">Aus</span><button type="button" class="sw" id="sw-pat" data-sw="pat" role="switch" aria-checked="false" aria-label="Alter und Geschlecht berücksichtigen"><i></i></button></div>
       <div class="swrow"><span class="swl">Verlinkungen (Flexikon, MSD, Tests)</span><span class="swv" id="swv-lk">An</span><button type="button" class="sw" id="sw-lk" data-sw="lk" role="switch" aria-checked="true" aria-label="Verlinkungen anzeigen"><i></i></button></div>
-      <p class="hint" style="text-align:right;margin:0 0 6px;font-size:11px">App-Version v127 · Daten: <span id="sbinfo">eingebaut</span></p>
+      <p class="hint" style="text-align:right;margin:0 0 6px;font-size:11px">App-Version v128 · Daten: <span id="sbinfo">eingebaut</span></p>
       <details class="pat" id="patbox" hidden><summary id="patsum"></summary><div class="pbody"><div class="pg"><label class="pl" for="pa">Alter (Jahre)</label><input id="pa" type="number" inputmode="numeric" min="0" max="120" placeholder="–" aria-label="Alter in Jahren"></div><div class="pg"><span class="pl">Geschlecht (bio.)</span><div class="sg" id="psx"></div></div><div class="pg" id="ppg" hidden><span class="pl">Schwanger</span><div class="sg" id="ppr"></div></div></div></div></details>
     </div>
     <div id="fbox" hidden>
@@ -3720,7 +3721,7 @@ function commit(){
 function epiHTML(d){
   var e=d._ep;if(!e)return "";
   return '<div class="epi"><h3>Epidemiologie · Mitteleuropa</h3><dl><div><dt>Häufigkeit</dt><dd>'+fqPill(d)+' '+esc(e[1]||"")+'</dd></div>'+
-    (e[2]?'<div><dt>Altersverteilung</dt><dd>'+esc(e[2])+'</dd></div>':"")+(e[3]?'<div><dt>Geschlechtsverteilung</dt><dd>'+esc(sexNorm(e[3]))+'</dd></div>':"")+(dmOf(d).an?'<div><dt>Hinweis Alter/Geschlecht</dt><dd>'+esc(dmOf(d).an)+'</dd></div>':"")+'</dl></div>';
+    (e[2]?'<div><dt>Altersverteilung</dt><dd>'+esc(e[2])+'</dd></div>':"")+(e[3]?'<div><dt>Geschlechtsverteilung</dt><dd>'+(sexDom(d,sexNorm(e[3]))?'<span class="sxd">'+sexSym(sexDom(d,sexNorm(e[3])),sexDom(d,sexNorm(e[3])))+'</span>':"")+esc(sexNorm(e[3]))+'</dd></div>':"")+(dmOf(d).an?'<div><dt>Hinweis Alter/Geschlecht</dt><dd>'+esc(dmOf(d).an)+'</dd></div>':"")+'</dl></div>';
 }
 var OFFS={};["usher","volhard","austrian","toxo","athlete","felty","meigs","meltzer","unhappy","rigler","fallot","meniere","boerhaave2","cholangitis2","bezold","gradenigo","trotter","kls","krypto","meralgia","gca","rcc","skabies","ramsay","blei","vcss","lemierre","boerhaave","eagle","mrs","munch","huntington","kartagener","behcet","wiskott","tsc","budd","pierre","bws","mcalbright","roetelnemb","cjk","malaria2","gpa","gpa2","adhs","depr","ptbs","korsakow","alport","sab","verner","dka","nf1","legion","conn","hantahfrs","kalaazar","dressler","brown","hht","autismus","reaktiv","funik","karzinoid","pnh","parinaud","parinaudog","narko","friedreich","samter","molle","lepto","beck", "cushing", "letal", "fett", "whipple", "opioid", "serotonin", "wernicke", "mening", "parkinson", "ms", "nph", "horner", "meniere", "as", "virchow", "cholangitis", "nephrotisch", "basedow", "haemochromatose", "phaeo", "hus", "reaktiv", "sjoegren", "plummer", "pfeiffer", "pellagra", "eph", "invag", "hutchinson", "bsymptome", "pancoast", "zes", "wilson", "leriche", "chagas", "lems", "lems2", "miller", "bannwarth", "loefgren", "quincke"].forEach(function(i){OFFS[i]=1});
 var OKSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 8.8" fill="none" stroke="var(--bg,#fff)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -4025,6 +4026,18 @@ function sexNorm(s){
   s=s.replace(/♂/g,"Männer").replace(/♀/g,"Frauen");
   return s}
 
+function sexDom(d,txt){
+  var t=String(txt||""),m=t.match(/^([\d.,]+)(?:–([\d.,]+))? : ([\d.,]+)(?:–([\d.,]+))?/);
+  function n(a,b){var x=parseFloat(String(a).replace(",","."));if(b){x=(x+parseFloat(String(b).replace(",",".")))/2}return x}
+  if(m){var a=n(m[1],m[2]),b=n(m[3],m[4]);if(a>0&&b>0){var r=a/b;return r>=1.15?"m":r<=1/1.15?"f":""}}
+  if(/^(kein|keine|annähernd|ausgeglichen|nicht bekannt)/i.test(t))return "";
+  var im=t.search(/Männer|männlich/),iw=t.search(/Frauen|weiblich/);
+  if(/häufiger|überwiegend|Dominanz|Tendenz|mehr /.test(t)&&(im>=0)!==(iw>=0))return im>=0?"m":"f";
+  var sr=dmOf(d).sr;
+  if(sr&&!/\d/.test(t)&&im<0&&iw<0){return sr>=1.15?"f":sr<=1/1.15?"m":""}
+  return "";
+}
+function sexSym(k,dom){var c=k==="m"?"♂":"♀";return dom===k?'<span class="sx-'+k+'">'+c+'</span>':c}
 function ratioTxt(sr){
   if(!sr||sr===1)return "";
   var r=sr>=1?sr:1/sr,t=fmtR(r);
@@ -4036,7 +4049,7 @@ function epiHTML(d){
   var sex=/\d\s*:\s*\d/.test(sexT)||!rt?(sexT||"nicht hinterlegt"):rt+(sexT?" · "+sexT:"");
   var age=String(e[2]||"nicht hinterlegt");
   if(dm.ac&&dm.src==="hinterlegt")age+=" · Kernalter "+dm.ac[0]+"–"+dm.ac[1]+" J.";
-  return '<div class="whyp"><ul class="epi"><li><b>Häufigkeit:</b> '+esc(freq)+(e[1]?" · "+esc(e[1]):"")+'</li><li><b>Alter:</b> '+esc(age)+'</li><li><b>Geschlecht (♂ : ♀):</b> '+esc(sexNorm(sex))+'</li></ul></div>';
+  return '<div class="whyp"><ul class="epi"><li><b>Häufigkeit:</b> '+esc(freq)+(e[1]?" · "+esc(e[1]):"")+'</li><li><b>Alter:</b> '+esc(age)+'</li><li><b>Geschlecht ('+sexSym("m",sexDom(d,sexNorm(sex)))+' : '+sexSym("f",sexDom(d,sexNorm(sex)))+'):</b> '+esc(sexNorm(sex))+'</li></ul></div>';
 }
 function bandHTML(cls,title,items){
   return '<p class="cat '+cls+'">'+esc(title)+' · '+items.length+'</p><div class="list">'+items.map(cardHTML).join("")+'</div>';
