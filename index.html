@@ -454,7 +454,7 @@ button.logo i{display:block;width:100%;height:100%;background:url(data:image/jpe
       <p class="hint">Mehrere Zeichen mit Komma oder Enter trennen, z. B. Miosis, Halsvenen dick</p>
       <div class="swrow"><span class="swl">Alter und Geschlecht berücksichtigen</span><span class="swv" id="swv-pat">Aus</span><button type="button" class="sw" id="sw-pat" data-sw="pat" role="switch" aria-checked="false" aria-label="Alter und Geschlecht berücksichtigen"><i></i></button></div>
       <div class="swrow"><span class="swl">Verlinkungen (Flexikon, MSD, Tests)</span><span class="swv" id="swv-lk">An</span><button type="button" class="sw" id="sw-lk" data-sw="lk" role="switch" aria-checked="true" aria-label="Verlinkungen anzeigen"><i></i></button></div>
-      <p class="hint" style="text-align:right;margin:0 0 6px;font-size:11px">App-Version v114</p>
+      <p class="hint" style="text-align:right;margin:0 0 6px;font-size:11px">App-Version v122 · Daten: <span id="sbinfo">eingebaut</span></p>
       <details class="pat" id="patbox" hidden><summary id="patsum"></summary><div class="pbody"><div class="pg"><label class="pl" for="pa">Alter (Jahre)</label><input id="pa" type="number" inputmode="numeric" min="0" max="120" placeholder="–" aria-label="Alter in Jahren"></div><div class="pg"><span class="pl">Geschlecht (bio.)</span><div class="sg" id="psx"></div></div><div class="pg" id="ppg" hidden><span class="pl">Schwanger</span><div class="sg" id="ppr"></div></div></div></div></details>
     </div>
     <div id="fbox" hidden>
@@ -1014,16 +1014,6 @@ var BASE=[
  x:"Pharmakologischer Test (Apraclonidin), MRT/MRA Kopf-Hals, Thorax-CT je nach Verdacht.",
  th:"Ursachenbezogen.",
  mk:"Schmerz plus Horner: Karotisdissektion ausschließen."},
-{id:"meniere",n:"Morbus Menière",eig:"",g:1,
- t:[T("Drehschwindel","Karussell","attackenschwindel vertigo"),T("Tinnitus","Ohrensausen","ohrgeräusch"),T("Hörverlust","Taubheit","schwerhörigkeit tieftonschwerhörigkeit")],
- m:["DTH","Dreh · Ton · Hören"],
- f:["Endolymphe ↑ (Hydrops)","Innenohr","Schwindel · Tinnitus · Hörverlust"],
- e:["Ohrdruck","Übelkeit, Erbrechen","Nystagmus im Anfall","Attacke 20 min bis Stunden"],
- d:"Endolymphatischer Hydrops des Innenohrs. Attacken mit fluktuierender Schwerhörigkeit (anfangs tieftonbetont), Tinnitus, Ohrdruck und Drehschwindel.",
- x:"Audiometrie, vestibuläre Testung, MRT zum Ausschluss eines Akustikusneurinoms.",
- th:"Anfall: Antiemetika (Dimenhydrinat). Intervall: Betahistin, Lebensstil, ggf. intratympanale Therapie.",
- mk:"Attackendauer 20 Minuten bis Stunden. Kürzer spricht für BPPV, länger für Neuritis vestibularis."},
-
 {id:"as",n:"Aortenklappenstenose",eig:"Aortenstenose, Aortenklappenstenose, Trias der Aortenstenose, Aortenstenose-Trias, TAVI, Aortenklappenersatz, Klappenersatz, Heyde-Syndrom",g:2,
  t:[T("Angina pectoris","Brustenge, belastungsabhängig (verdickter Herzmuskel, Koronargefäße)","brustschmerz stenokardie ap belastungsabhängig"),T("Synkope","Ohnmacht oder Schwindel, meist unter Belastung","bewusstlosigkeit kollaps schwindel ohnmacht belastungssynkope"),T("Dyspnoe","Luftnot, zunächst Belastungsdyspnoe","belastungsdyspnoe herzinsuffizienz luftnot atemnot")],
  m:["ASD","Angina · Synkope · Dyspnoe"],
@@ -3426,7 +3416,7 @@ var BASE=[
  d:"Benannte Trias der Fachliteratur (Haken bei „Offizielle Trias“ ist meine Einschätzung). Klassische Menière-Trias (Drehschwindel, Tinnitus, Hörverlust) um das Ohrdruckgefühl ergänzt, daher als Tetrade geführt. MSD Manual Profi: chronische Innenohrerkrankung mit endolymphatischem Hydrops, Anfälle von Drehschwindel (20 Min. bis 12 h), Tinnitus, fluktuierendem Tieftonhörverlust und Ohrdruck. Geschlechtsverteilung widersprüchlich (Flexikon: Männer etwas häufiger; MSD: Frauen häufiger). Quellen: Wikipedia-Liste; Eselsbrücke von mir.",
  x:"Klinisch nach Bárány-Kriterien (mind. 2 Anfälle von 20 Min. bis 12 Std., audiometrisch Tief-/Mitteltonschwerhörigkeit); Audiometrie, MRT zum Ausschluss anderer Ursachen (MSD, Flexikon).",
  th:"Keine Kausaltherapie; Anfall: Bettruhe und Antiemetika; Intervall: Betahistin, Diuretika, salzarme Kost; bei Refraktärität intratympanale Gentamicin- oder Dexamethasongabe bzw. Operation (MSD, Flexikon).",
- mk:"STHO: Schwindel, Tinnitus, Hörverlust, Ohrdruck. Analogie: Ein überfüllter Wasserballon im Ohr – Druck steigt, dann kippt der Gleichgewichtssinn."},
+ mk:"STHO: Schwindel, Tinnitus, Hörverlust, Ohrdruck. Analogie: Ein überfüllter Wasserballon im Ohr – Druck steigt, dann kippt der Gleichgewichtssinn. Attackendauer 20 Minuten bis Stunden: kürzer spricht für BPPV, länger für Neuritis vestibularis."},
 {id:"achal2",n:"Achalasie, Manometrie",eig:"Achalasie, Manometrie, Hochauflösende Manometrie, Integrated Relaxation Pressure, IRP, Chicago-Klassifikation, unterer Ösophagussphinkter, Aperistaltik",g:2,
  t:[T("Erhöhter Ruhedruck des UÖS","Hypertensiver unterer Ösophagussphinkter","ruhedruck unterer ösophagussphinkter uös les erhöht hypertensiv"),T("Fehlende Relaxation des UÖS","Erhöhter IRP (median ≥ 15 mmHg) beim Schlucken","relaxation erschlaffung uös irp integrated relaxation pressure"),T("Aperistaltik","100 % fehlgeschlagene Peristaltik des Ösophaguskörpers","aperistaltik peristaltik fehlt ösophaguskörper")],
  m:["RIA", "Ruhedruck ↑ · IRP ↑ · Aperistaltik; „RIA: Rein Ist Abgesperrt“"],
@@ -4759,7 +4749,68 @@ function exportPdf(id){
 /* ---------- Menü links ---------- */
 window.addEventListener("hashchange",function(){if(location.hash!=="#karte")$("#sheet").hidden=true;if(location.hash===""&&view==="liste")closeLib(true)});
 try{if(location.hash==="#karte")history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+/* ---------- Supabase: Daten laden, offline zwischenspeichern ---------- */
+var SB_URL="https://uzhumrcrgdwsjjwecttv.supabase.co",SB_KEY="sb_publishable_0qZK75MhlRCZFww6AnbKQQ_Ua2iq73e",SB_CK="triaden.remote.v1";
+var SB_TABLES=["diagnoses","signs","epidemiology","orphanet","demographics","families","msd_texts","flexikon_pages","glossary"];
+function sbInfo(t){try{var e=document.getElementById("sbinfo");if(e)e.textContent=t}catch(x){}}
+function sbNN(v){return v===null||v===undefined?undefined:v}
+function sbBuild(T){
+  var R={list:[],EP:{},ORP:{},DM:{},FAM:{},MSD:{},FXV:{},GLOSS:{},OFFS:{}};
+  var signs={};T.signs.forEach(function(x){(signs[x.diagnosis_id]=signs[x.diagnosis_id]||[]).push(x)});
+  T.diagnoses.slice().sort(function(a,b){return a.sort_order-b.sort_order}).forEach(function(r){
+    var t=(signs[r.id]||[]).sort(function(a,b){return a.pos-b.pos}).map(function(x){return [x.title,x.description||"",x.synonyms||""]});
+    var d={id:r.id,n:r.name,eig:r.aliases||"",g:r.grp,u:!!r.emergency,t:t,m:[r.mnemonic_acr||"",r.mnemonic_expl||""],f:r.flow||[],e:r.chips||[],d:r.definition||"",x:r.diagnostics||"",th:r.therapy||"",mk:r.memo||""};
+    if(r.notifiable)d.mp=r.notifiable;
+    R.list.push(d);if(r.official_triad)R.OFFS[r.id]=1});
+  T.epidemiology.forEach(function(r){R.EP[r.diagnosis_id]=[r.ampel,r.frequency||"",r.age||"",r.sex||""]});
+  T.orphanet.forEach(function(r){var o={code:r.orpha_code};if(r.frequency_text)o.c=r.frequency_text;if(r.onset)o.a=r.onset;if(r.sex)o.s=r.sex;if(r.ampel_override)o.amp=r.ampel_override;R.ORP[r.diagnosis_id]=o});
+  T.demographics.forEach(function(r){var o=r.extra&&typeof r.extra==="object"?JSON.parse(JSON.stringify(r.extra)):{};
+    if(r.core_age_min!==null&&r.core_age_max!==null)o.ac=[Number(r.core_age_min),Number(r.core_age_max)];
+    if(r.ext_age_min!==null&&r.ext_age_max!==null)o.ae=[Number(r.ext_age_min),Number(r.ext_age_max)];
+    if(r.sex_ratio_f_m!==null)o.sr=Number(r.sex_ratio_f_m);if(r.note)o.an=r.note;R.DM[r.diagnosis_id]=o});
+  T.families.slice().sort(function(a,b){return a.pos-b.pos}).forEach(function(r){(R.FAM[r.primary_id]=R.FAM[r.primary_id]||[]).push([r.member_id,r.label])});
+  T.msd_texts.forEach(function(r){R.MSD[r.diagnosis_id]=[r.summary||"",r.title||"",r.url||"",0]});
+  T.flexikon_pages.forEach(function(r){R.FXV[r.name]=r.page});
+  T.glossary.forEach(function(r){R.GLOSS[r.term]=r.definition});
+  return R}
+function sbValid(R){return R&&R.list&&R.list.length>=250&&R.list.every(function(d){return d.id&&d.n&&Array.isArray(d.t)&&d.t.length>=3})&&Object.keys(R.EP).length>=200}
+function sbSwap(tgt,src){Object.keys(tgt).forEach(function(k){delete tgt[k]});Object.keys(src).forEach(function(k){tgt[k]=src[k]})}
+function sbApply(R){
+  BASE.length=0;R.list.forEach(function(d){BASE.push(d)});
+  Object.keys(BASEIDS).forEach(function(k){delete BASEIDS[k]});BASE.forEach(function(b){BASEIDS[b.id]=1});
+  sbSwap(EP,R.EP);sbSwap(ORP,R.ORP);sbSwap(DM,R.DM);sbSwap(FAM,R.FAM);sbSwap(MSD,R.MSD);sbSwap(FXV,R.FXV);sbSwap(OFFS,R.OFFS);
+  if(typeof GLOSS!=="undefined")sbSwap(GLOSS,R.GLOSS);
+  Object.keys(FAMPRI).forEach(function(k){delete FAMPRI[k]});Object.keys(FAMOF).forEach(function(k){delete FAMOF[k]});
+  Object.keys(FAM).forEach(function(p){FAM[p].forEach(function(x){FAMOF[x[0]]=p;if(x[0]!==p)FAMPRI[x[0]]=p})});
+  invalidate()}
+function sbFetchTable(t){
+  var rows=[],step=1000;
+  function page(from){
+    return fetch(SB_URL+"/rest/v1/"+t+"?select=*",{cache:"no-store",headers:{apikey:SB_KEY,"Range-Unit":"items",Range:from+"-"+(from+step-1)}}).then(function(r){
+      if(!r.ok&&r.status!==206)throw new Error(t+" "+r.status);return r.json()}).then(function(j){
+      rows=rows.concat(j);return j.length===step?page(from+step):rows})}
+  return page(0)}
+function sbRefresh(){
+  if(!window.fetch||navigator.onLine===false){return}
+  Promise.all(SB_TABLES.map(sbFetchTable)).then(function(res){
+    var T={};SB_TABLES.forEach(function(k,i){T[k]=res[i]});
+    var R=sbBuild(T);if(!sbValid(R))throw new Error("ungültig");
+    var str=JSON.stringify(R),old=null;try{old=localStorage.getItem(SB_CK)}catch(e){}
+    var stamp=new Date().toLocaleDateString("de-CH");
+    if(old!==str){
+      try{localStorage.setItem(SB_CK,str);localStorage.setItem(SB_CK+".ts",stamp)}catch(e){}
+      sbApply(R);render();toast(old?"Daten aktualisiert (Supabase)":"Daten aus Supabase geladen");
+    }
+    sbInfo("Supabase, aktuell ("+stamp+")")
+  }).catch(function(){sbInfo(SBSRC)})}
+var SBSRC="eingebaut";
+(function(){
+  try{var c=localStorage.getItem(SB_CK);
+    if(c){var R=JSON.parse(c);if(sbValid(R)){sbApply(R);SBSRC="Supabase (gespeichert "+(localStorage.getItem(SB_CK+".ts")||"")+")"}}}catch(e){}
+  sbInfo(SBSRC)
+})();
 render();
+setTimeout(function(){try{sbRefresh()}catch(e){}},400);
 </script>
 
 
