@@ -8,6 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="color-scheme" content="light dark">
+<script>try{var _f=localStorage.getItem("triaden.fs.v1");if(_f==="1"||_f==="2")document.documentElement.setAttribute("data-fs",_f)}catch(e){}</script>
 <script>try{var _t=localStorage.getItem("triaden.theme.v1");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script>
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -511,7 +512,7 @@ body{transition:background-color .3s ease,color .3s ease}
 :root .sw[aria-checked="true"]{background:var(--accent)}
 :root:not([data-theme="dark"]) .sw[aria-checked="false"]{background:#cfc6b2}
 @media (prefers-reduced-motion:reduce){body{transition:none}}
-.brand .thm{margin-left:auto;flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--accent);display:grid;place-items:center;cursor:pointer;padding:0}
+.brand .thm{margin-left:8px;flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--accent);display:grid;place-items:center;cursor:pointer;padding:0}
 .brand .thm svg{width:20px;height:20px}
 .brand .thm:active{transform:scale(.94)}
 .trvcont{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
@@ -524,6 +525,30 @@ mark.qm{background:var(--qm);color:inherit;border-radius:4px;padding:0 2px;margi
 :root{--qm:#f2d78a}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--qm:#6e5a24}}
 :root[data-theme="dark"]{--qm:#6e5a24}
+
+/* ===== Barrierefreiheit ===== */
+:root{--accent:#8c4713;--muted:#575966;--fq-g:#167a42;--mp-ink:#fff;--qmf:#26293a;--z:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--mp-ink:#1a0a2a;--qmf:#f6efdc;--muted:#b4b7c5}}
+:root[data-theme="dark"]{--mp-ink:#1a0a2a;--qmf:#f6efdc;--muted:#b4b7c5}
+.bdg.mp,.mpd{color:var(--mp-ink)!important}
+mark.qm,mark.qm *{color:var(--qmf)!important}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* Touch-Ziele */
+.thm{width:44px!important;height:44px!important}
+.chip,.linkbtn,.sxclr,.bb,.trvp.sm,.trvp,.ib{min-height:44px}
+.ib{min-width:44px}.trvp.sm{min-width:44px}
+.sw::after,.num::after,a.fxa::after,.nm::after{content:"";position:absolute;inset:-8px -6px}
+.num,a.fxa,.nm{position:relative}
+.sw::after{inset:-8px -4px}
+a.fxa{display:inline-block;min-width:24px;text-align:center}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;box-shadow:0 0 0 5px var(--bg)}
+/* Schriftgrösse */
+html[data-fs="1"] body{zoom:1.15}html[data-fs="2"] body{zoom:1.3}
+.brand .fsb{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--accent);display:grid;place-items:center;cursor:pointer;padding:0;font:700 15px/1 var(--f);margin-left:8px}
+.brand .fsb small{font-size:.72em}
+html[data-fs] .brand .count{display:none}
+html[data-fs] .brand h1{min-width:0}
+@media (prefers-contrast:more){:root{--line:#8d8676;--muted:#3f414d}}
 </style>
 
 <div class="wrap">
@@ -533,6 +558,7 @@ mark.qm{background:var(--qm);color:inherit;border-radius:4px;padding:0 2px;margi
       <button type="button" class="logo" aria-label="Logo-Animation abspielen"><i></i></button>
       <h1 id="vt">Triaden</h1>
       <span class="count" id="count"></span>
+      <button type="button" class="fsb" id="fsb" style="margin-left:auto"></button>
       <button type="button" class="thm" id="thm" aria-label="Darstellung wechseln" title="Darstellung wechseln"></button>
     </div>
     <div id="sbox">
@@ -544,7 +570,7 @@ mark.qm{background:var(--qm);color:inherit;border-radius:4px;padding:0 2px;margi
       <p class="hint">Mehrere Zeichen mit Komma oder Enter trennen, z. B. Miosis, Halsvenen dick</p>
       <div class="swrow"><span class="swl">Alter und Geschlecht berücksichtigen</span><span class="swv" id="swv-pat">Aus</span><button type="button" class="sw" id="sw-pat" data-sw="pat" role="switch" aria-checked="false" aria-label="Alter und Geschlecht berücksichtigen"><i></i></button></div>
       <div class="swrow"><span class="swl">Verlinkungen (Flexikon, MSD, Tests)</span><span class="swv" id="swv-lk">An</span><button type="button" class="sw" id="sw-lk" data-sw="lk" role="switch" aria-checked="true" aria-label="Verlinkungen anzeigen"><i></i></button></div>
-      <p class="hint" style="text-align:right;margin:0 0 6px;font-size:11px">App-Version v148 · Daten: <span id="sbinfo">eingebaut</span></p>
+      <p class="hint" style="text-align:right;margin:0 0 6px;font-size:11px">App-Version v149 · Daten: <span id="sbinfo">eingebaut</span></p>
 <details class="dis" id="disc"><summary>Über diese App · Hinweis · Impressum</summary><div class="db">
 <h4>Worum geht es?</h4>
 <p>Die App ist eine Lernkarten- und Denkanstoss-Sammlung für den <b>Akutbereich der Erwachsenenmedizin</b>. Sie hilft, wenn man bei nicht alltäglichen medizinischen Herausforderungen „auf dem Schlauch steht“: Aus Leitzeichen werden mögliche Diagnosen und Differenzialdiagnosen vorgeschlagen, kompakt als Lernkarte mit Schaubild.</p>
@@ -583,7 +609,8 @@ mark.qm{background:var(--qm);color:inherit;border-radius:4px;padding:0 2px;margi
   <button data-v="wb" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/></svg><span>Wörterbuch</span></button>
 </nav>
 <div id="sheet" hidden></div>
-<div id="toast" class="toast" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<div id="lv" class="sr-only" role="status" aria-live="polite"></div>
 
 <script>/** @license
  *
@@ -4538,6 +4565,7 @@ function renderSearch(){
     if(act)h+=bandsHTML(res);else if(res.some(function(r){return r.s.nh>=2}))h+='<p class="lbl" style="margin-bottom:0">'+res.length+' mögliche Diagnose'+(res.length===1?"":"n")+'</p>'+tierHTML(res);else h+='<section><p class="lbl">'+res.length+' mögliche Diagnose'+(res.length===1?"":"n")+'</p><div class="list">'+res.map(cardHTML).join("")+'</div></section>';
   }
   $("#main").innerHTML=h+DISC;
+  clearTimeout(renderSearch._lv);renderSearch._lv=setTimeout(function(){var n=document.querySelectorAll("#main article.card").length,l=document.getElementById("lv");if(l)l.textContent=toks.length?(n===1?"1 Treffer":n+" Treffer"):""},700);
 }
 
 function byName(a,b){return a.n.localeCompare(b.n)}
@@ -4942,15 +4970,24 @@ document.addEventListener("click",function(e){
 document.addEventListener("input",function(e){if(e.target&&e.target.id==="wbq"){wbQ=e.target.value;renderWbList()}});
 
 /* ---------- Lernkarte ---------- */
+var _opener=null;
+function a11yInert(on){["main","tabs"].forEach(function(i){var e=document.getElementById(i);if(e){if(on)e.setAttribute("inert","");else e.removeAttribute("inert")}});var h=document.querySelector("header.top");if(h){if(on)h.setAttribute("inert","");else h.removeAttribute("inert")}}
 function showSheet(html){
-  var s=$("#sheet");s.innerHTML=html;s.hidden=false;s.scrollTop=0;
+  var s=$("#sheet");if(s.hidden)_opener=document.activeElement;
+  s.setAttribute("role","dialog");s.setAttribute("aria-modal","true");s.setAttribute("aria-label","Lernkarte");s.tabIndex=-1;
+  s.innerHTML=html;s.hidden=false;s.scrollTop=0;a11yInert(true);try{s.focus({preventScroll:true})}catch(e){}
   try{if(location.hash!=="#karte")location.hash="karte"}catch(e){}
 }
 function closeSheet(){
-  $("#sheet").hidden=true;
+  $("#sheet").hidden=true;a11yInert(false);
+  try{if(_opener&&document.contains(_opener)&&!_opener.disabled)_opener.focus({preventScroll:true})}catch(e){}
   try{if(location.hash==="#karte")history.back()}catch(e){}
 }
 
+document.addEventListener("keydown",function(e){
+  if(e.key!=="Escape")return;var s=document.getElementById("sheet");
+  if(s&&!s.hidden&&!document.querySelector("#gwm:not([hidden])")){e.preventDefault();closeSheet()}
+});
 /* ---------- Symptome direkt in der Karte sichern ---------- */
 function sxName(t){return String(t).replace(/\s*\(.*?\)\s*/g," ").replace(/\s+/g," ").trim()}
 function sxBar(){
@@ -5078,6 +5115,15 @@ function saveForm(id){
 
 /* ---------- Navigation ---------- */
 function toast(m){var t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(function(){t.hidden=true},2200)}
+/* ---------- Schriftgrösse ---------- */
+var FSZ={k:"triaden.fs.v1",n:["Normal (100 %)","Gross (115 %)","Sehr gross (130 %)"],
+ get:function(){var v=document.documentElement.getAttribute("data-fs");return v==="1"?1:v==="2"?2:0},
+ apply:function(i,save){var r=document.documentElement;if(i)r.setAttribute("data-fs",String(i));else r.removeAttribute("data-fs");
+  if(save){try{if(i)localStorage.setItem(FSZ.k,String(i));else localStorage.removeItem(FSZ.k)}catch(e){}}
+  var b=document.getElementById("fsb");if(b){b.innerHTML='A<small>A</small>';b.setAttribute("aria-label","Schriftgrösse: "+FSZ.n[i]+" · tippen zum Wechseln");b.title=FSZ.n[i]}}};
+(function(){FSZ.apply(FSZ.get(),false);var b=document.getElementById("fsb");
+ if(b)b.addEventListener("click",function(){var n=(FSZ.get()+1)%3;FSZ.apply(n,true);toast("Schriftgrösse: "+FSZ.n[n])})})();
+
 /* ---------- Hell / Dunkel / Automatisch ---------- */
 var THM={k:"triaden.theme.v1",modes:["auto","light","dark"],
  names:{auto:"Automatisch (System)",light:"Hell · Pergament",dark:"Dunkel · Nachtschiefer"},
