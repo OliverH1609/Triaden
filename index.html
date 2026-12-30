@@ -8,6 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="color-scheme" content="light dark">
+<script>try{var _t=localStorage.getItem("triaden.theme.v1");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script>
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -497,6 +498,22 @@ button.logo i{display:block;width:100%;height:100%;background:url(data:image/jpe
 #main.enter .list>:nth-child(1){animation-delay:90ms}#main.enter .list>:nth-child(2){animation-delay:125ms}#main.enter .list>:nth-child(3){animation-delay:160ms}#main.enter .list>:nth-child(4){animation-delay:195ms}
 @keyframes fadein{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){.sp{transition:none}.sp:active{transform:none;opacity:.8}#main.enter .shead>*,#main.enter .seg,#main.enter .list>:nth-child(-n+4){animation-name:fadein;animation-delay:0ms}}
+
+/* ===== Design: Pergament (hell) / Nachtschiefer (dunkel) ===== */
+:root{--bg:#f3eee4;--surface:#fbf8f1;--surface2:#ebe4d4;--fg:#26293a;--muted:#686a78;--line:#ddd3bf;--accent:#a2561b;--accent-bg:#f3e2cb;--accent-ink:#fffaf1;
+  --hit:#2f7a52;--hit-bg:#dfeadb;--red-bg:#f6e2dd;
+  --shadow:0 1px 2px rgba(70,52,24,.06),0 6px 18px rgba(70,52,24,.07)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141821;--surface:#1b2130;--surface2:#252c3e;--fg:#e9e6dd;--muted:#a6a9b8;--line:#2e364a;--accent:#e0b36a;--accent-bg:#3a3022;--accent-ink:#231a0a;
+  --hit:#7fd0a2;--hit-bg:#18342a;--red-bg:#3a2224;--shadow:none}}
+:root[data-theme="dark"]{--bg:#141821;--surface:#1b2130;--surface2:#252c3e;--fg:#e9e6dd;--muted:#a6a9b8;--line:#2e364a;--accent:#e0b36a;--accent-bg:#3a3022;--accent-ink:#231a0a;
+  --hit:#7fd0a2;--hit-bg:#18342a;--red-bg:#3a2224;--shadow:none}
+body{transition:background-color .3s ease,color .3s ease}
+:root .sw[aria-checked="true"]{background:var(--accent)}
+:root:not([data-theme="dark"]) .sw[aria-checked="false"]{background:#cfc6b2}
+@media (prefers-reduced-motion:reduce){body{transition:none}}
+.brand .thm{margin-left:auto;flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--accent);display:grid;place-items:center;cursor:pointer;padding:0}
+.brand .thm svg{width:20px;height:20px}
+.brand .thm:active{transform:scale(.94)}
 </style>
 
 <div class="wrap">
@@ -505,6 +522,7 @@ button.logo i{display:block;width:100%;height:100%;background:url(data:image/jpe
       <button type="button" class="logo" aria-label="Logo-Animation abspielen"><i></i></button>
       <h1 id="vt">Triaden</h1>
       <span class="count" id="count"></span>
+      <button type="button" class="thm" id="thm" aria-label="Darstellung wechseln" title="Darstellung wechseln"></button>
     </div>
     <div id="sbox">
       <div class="sb">
@@ -515,7 +533,7 @@ button.logo i{display:block;width:100%;height:100%;background:url(data:image/jpe
       <p class="hint">Mehrere Zeichen mit Komma oder Enter trennen, z. B. Miosis, Halsvenen dick</p>
       <div class="swrow"><span class="swl">Alter und Geschlecht berücksichtigen</span><span class="swv" id="swv-pat">Aus</span><button type="button" class="sw" id="sw-pat" data-sw="pat" role="switch" aria-checked="false" aria-label="Alter und Geschlecht berücksichtigen"><i></i></button></div>
       <div class="swrow"><span class="swl">Verlinkungen (Flexikon, MSD, Tests)</span><span class="swv" id="swv-lk">An</span><button type="button" class="sw" id="sw-lk" data-sw="lk" role="switch" aria-checked="true" aria-label="Verlinkungen anzeigen"><i></i></button></div>
-      <p class="hint" style="text-align:right;margin:0 0 6px;font-size:11px">App-Version v144 · Daten: <span id="sbinfo">eingebaut</span></p>
+      <p class="hint" style="text-align:right;margin:0 0 6px;font-size:11px">App-Version v145 · Daten: <span id="sbinfo">eingebaut</span></p>
 <details class="dis" id="disc"><summary>Über diese App · Hinweis · Impressum</summary><div class="db">
 <h4>Worum geht es?</h4>
 <p>Die App ist eine Lernkarten- und Denkanstoss-Sammlung für den <b>Akutbereich der Erwachsenenmedizin</b>. Sie hilft, wenn man bei nicht alltäglichen medizinischen Herausforderungen „auf dem Schlauch steht“: Aus Leitzeichen werden mögliche Diagnosen und Differenzialdiagnosen vorgeschlagen, kompakt als Lernkarte mit Schaubild.</p>
@@ -5025,6 +5043,23 @@ function saveForm(id){
 
 /* ---------- Navigation ---------- */
 function toast(m){var t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(function(){t.hidden=true},2200)}
+/* ---------- Hell / Dunkel / Automatisch ---------- */
+var THM={k:"triaden.theme.v1",modes:["auto","light","dark"],
+ names:{auto:"Automatisch (System)",light:"Hell · Pergament",dark:"Dunkel · Nachtschiefer"},
+ icon:{auto:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg>',
+  light:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg>',
+  dark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>'},
+ get:function(){var v="auto";try{v=localStorage.getItem(THM.k)||"auto"}catch(e){}return THM.modes.indexOf(v)<0?"auto":v},
+ apply:function(m,save){var r=document.documentElement;
+  if(m==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",m);
+  if(save){try{if(m==="auto")localStorage.removeItem(THM.k);else localStorage.setItem(THM.k,m)}catch(e){}}
+  var b=document.getElementById("thm");if(b){b.innerHTML=THM.icon[m];b.setAttribute("aria-label","Darstellung: "+THM.names[m]+" · tippen zum Wechseln");b.title=THM.names[m]}
+  var bg=getComputedStyle(r).getPropertyValue("--bg").trim(),mt=document.querySelector('meta[name="theme-color"]');if(mt&&bg)mt.setAttribute("content",bg)}};
+(function(){THM.apply(THM.get(),false);
+ var b=document.getElementById("thm");
+ if(b)b.addEventListener("click",function(){var c=THM.get(),n=THM.modes[(THM.modes.indexOf(c)+1)%3];THM.apply(n,true);toast("Darstellung: "+THM.names[n])});
+ try{window.matchMedia("(prefers-color-scheme:dark)").addEventListener("change",function(){if(THM.get()==="auto")THM.apply("auto",false)})}catch(e){}})();
+
 function render(){
   document.querySelectorAll("#tabs button").forEach(function(b){b.setAttribute("aria-current",b.dataset.v===(view==="daten"?"liste":view)?"true":"false")});
   $("#vt").textContent=view==="suche"?"Triaden":view==="liste"?"Bibliothek":view==="wb"?"Wörterbuch":"Datenbank";
