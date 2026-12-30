@@ -533,7 +533,7 @@ body{transition:background-color .3s ease,color .3s ease}
       <p class="hint">Mehrere Zeichen mit Komma oder Enter trennen, z. B. Miosis, Halsvenen dick</p>
       <div class="swrow"><span class="swl">Alter und Geschlecht berücksichtigen</span><span class="swv" id="swv-pat">Aus</span><button type="button" class="sw" id="sw-pat" data-sw="pat" role="switch" aria-checked="false" aria-label="Alter und Geschlecht berücksichtigen"><i></i></button></div>
       <div class="swrow"><span class="swl">Verlinkungen (Flexikon, MSD, Tests)</span><span class="swv" id="swv-lk">An</span><button type="button" class="sw" id="sw-lk" data-sw="lk" role="switch" aria-checked="true" aria-label="Verlinkungen anzeigen"><i></i></button></div>
-      <p class="hint" style="text-align:right;margin:0 0 6px;font-size:11px">App-Version v145 · Daten: <span id="sbinfo">eingebaut</span></p>
+      <p class="hint" style="text-align:right;margin:0 0 6px;font-size:11px">App-Version v146 · Daten: <span id="sbinfo">eingebaut</span></p>
 <details class="dis" id="disc"><summary>Über diese App · Hinweis · Impressum</summary><div class="db">
 <h4>Worum geht es?</h4>
 <p>Die App ist eine Lernkarten- und Denkanstoss-Sammlung für den <b>Akutbereich der Erwachsenenmedizin</b>. Sie hilft, wenn man bei nicht alltäglichen medizinischen Herausforderungen „auf dem Schlauch steht“: Aus Leitzeichen werden mögliche Diagnosen und Differenzialdiagnosen vorgeschlagen, kompakt als Lernkarte mit Schaubild.</p>
@@ -4362,6 +4362,7 @@ var TRVK="triaden.trv.v1",TS={c:"Afrika",l:"",sel:{}};
 (function(){try{var j=JSON.parse(localStorage.getItem(TRVK)||"null");if(j&&j.sel&&typeof j.sel==="object")TS.sel=j.sel;if(j&&j.c)TS.c=j.c}catch(e){}})();
 function trvSave(){try{localStorage.setItem(TRVK,JSON.stringify({sel:TS.sel,c:TS.c}))}catch(e){}}
 var TRVN={};TRVC.forEach(function(g){g[1].forEach(function(r){TRVN[r[0]]=r})});
+function trvL(r){return r[1].charAt(0).normalize("NFD").charAt(0).toUpperCase()}
 function trvNm(c){return TRVN[c]?TRVN[c][1]:c}
 function trvOf(id){return TRV[id]||TRV[(typeof FAMOF!=="undefined"&&FAMOF[id])||""]||null}
 function trvFlag(cc){return String.fromCodePoint(127397+cc.charCodeAt(0),127397+cc.charCodeAt(1))}
@@ -4370,15 +4371,15 @@ function trvBadge(id){return trvHits(id).length?'<i class="trvb" title="Reiseana
 function trvSum(){var n=Object.keys(TS.sel).length;return '<span>✈ Reiseanamnese · letzte 6 Monate</span><span class="trvc">'+(n?n+" "+(n===1?"Land":"Länder"):"Länder wählen")+'</span>'+(n?'<button class="trvdel" data-trvx="1" aria-label="Reiseanamnese löschen">Löschen ✕</button>':"")}
 function trvBodyHTML(id){
   var t=trvOf(id),g=TRVC.filter(function(x){return x[0]===TS.c})[0]||TRVC[0];
-  var rows=g[1].slice().sort(function(a,b){return a[2].localeCompare(b[2],"en")});
-  var letters=[];rows.forEach(function(r){var L=r[2].charAt(0).toUpperCase();if(letters.indexOf(L)<0)letters.push(L)});
+  var rows=g[1].slice().sort(function(a,b){return a[1].localeCompare(b[1],"de")});
+  var letters=[];rows.forEach(function(r){var L=trvL(r);if(letters.indexOf(L)<0)letters.push(L)});
   if(TS.l&&letters.indexOf(TS.l)<0)TS.l="";
   var sel=Object.keys(TS.sel).sort(function(a,b){return trvNm(a).localeCompare(trvNm(b),"de")});
   var h='<p class="trvq">Welche Länder wurden in den letzten 6 Monaten bereist? Kontinent wählen, dann Länder antippen.</p>';
   if(sel.length)h+='<div class="trvs">'+sel.map(function(c){return '<button class="trvx" data-trvk="'+c+'" aria-label="'+esc(trvNm(c))+' entfernen">'+trvFlag(c)+' '+esc(trvNm(c))+' <b>×</b></button>'}).join("")+'<button class="trvx all" data-trvx="1">Alle entfernen</button></div>';
   h+='<div class="trvr" role="tablist" aria-label="Kontinent">'+TRVC.map(function(x){return '<button class="trvp'+(x[0]===TS.c?" on":"")+'" role="tab" aria-selected="'+(x[0]===TS.c)+'" data-trvc="'+esc(x[0])+'">'+esc(x[0])+'</button>'}).join("")+'</div>';
   h+='<div class="trvr" aria-label="Anfangsbuchstabe"><button class="trvp sm'+(!TS.l?" on":"")+'" data-trvl="">Alle</button>'+letters.map(function(L){return '<button class="trvp sm'+(TS.l===L?" on":"")+'" data-trvl="'+L+'">'+L+'</button>'}).join("")+'</div>';
-  var list=rows.filter(function(r){return !TS.l||r[2].charAt(0).toUpperCase()===TS.l});
+  var list=rows.filter(function(r){return !TS.l||trvL(r)===TS.l});
   h+='<div class="trvg">'+list.map(function(r){var on=!!TS.sel[r[0]],hot=t&&t.h.indexOf(r[0])>=0;return '<button class="trvk'+(on?" on":"")+'" data-trvk="'+r[0]+'" aria-pressed="'+on+'"><span class="trvf" aria-hidden="true">'+trvFlag(r[0])+'</span><span class="trvt"><b>'+esc(r[1])+'</b><i>'+esc(r[3])+(hot?' · <u>aktueller Ausbruch</u>':"")+'</i></span></button>'}).join("")+'</div>';
   if(t)h+='<p class="trvn"><b>Endemiegebiet (Orientierung):</b> '+esc(t.n)+' Die Länderliste ist nicht vollständig; aktuelle Lage: RKI, CDC, WHO, BNITM.</p>';
   return h;
