@@ -623,9 +623,9 @@ html[data-fs] .brand h1{min-width:0}
 <h4>Datenschutz</h4>
 <p>Favoriten, Alter und Geschlecht bleiben auf dem Gerät. Es werden keine Patientendaten übertragen.</p>
 <h4>Rückmeldungen an den Host</h4>
-<p>Über „Feedback an den Host“ gesendete Nachrichten (Kategorie, Text, ggf. Bezug zur Karte und freiwillige Kontaktangabe) werden in einer Datenbank gespeichert und dem Host per E-Mail gemeldet. Sie dienen nur der Beantwortung und Weiterentwicklung der App. <b>Bitte keine Patientendaten, Namen oder identifizierbare Fallangaben eingeben.</b> Auf Wunsch werden Nachrichten gelöscht.</p>
+<p>Über „Feedback an den Host“ gesendete Nachrichten (Kategorie, Text, ggf. Bezug zur Karte und freiwillige E-Mail-Adresse) werden in einer Datenbank gespeichert und dem Host per E-Mail gemeldet. Sie dienen nur der Beantwortung und Weiterentwicklung der App. <b>Bitte keine Patientendaten, Namen oder identifizierbare Fallangaben eingeben.</b> Auf Wunsch werden Nachrichten gelöscht.</p>
 </div></details>
-      <p class="hint" style="text-align:center;margin:10px 0 0;font-size:11px">App-Version v152 · Daten: <span id="sbinfo">eingebaut</span></p>
+      <p class="hint" style="text-align:center;margin:10px 0 0;font-size:11px">App-Version v153 · Daten: <span id="sbinfo">eingebaut</span></p>
   </footer>
 </div>
 <nav id="tabs" class="tabbar" aria-label="Bereiche">
@@ -5021,11 +5021,11 @@ function showFeedback(id){
   var cats=Object.keys(FBL).map(function(k,i){return '<label class="fbo"><input type="radio" name="fbcat" value="'+k+'"'+""+' required><span>'+FBL[k]+'</span></label>'}).join("");
   showSheet('<div class="wrap"><div class="bar"><button class="bb" data-close="1">'+IC.back+'Abbrechen</button><span class="count">Feedback an den Host</span></div>'+
    '<div class="sheetbody"><form id="fbf" class="fbf" novalidate>'+
-   '<p class="fbn"><b>Hinweis:</b> Bitte keine Patientendaten, Namen oder identifizierbaren Fallangaben eingeben. Eine Kontaktangabe ist freiwillig und nur nötig, wenn du eine Antwort möchtest.</p>'+
+   '<p class="fbn"><b>Hinweis:</b> Bitte keine Patientendaten, Namen oder identifizierbaren Fallangaben eingeben. Die E-Mail-Adresse ist freiwillig und nur nötig, wenn du eine Antwort möchtest.</p>'+
    (P?'<p class="fbn" style="background:var(--surface2)">Bezug: <b>'+esc(P.n)+'</b></p>':"")+
    '<fieldset><legend>Worum geht es?</legend><div class="fbk" role="radiogroup">'+cats+'</div></fieldset>'+
    '<label class="fl" for="fbm">Deine Nachricht<textarea id="fbm" maxlength="2000" required placeholder="z. B. Vorschlag für eine weitere Trias, Fehler in einer Karte, Frage …"></textarea><span class="fbc" id="fbcnt">0 / 2000</span></label>'+
-   '<label class="fl" for="fbc">Kontakt für eine Antwort (optional)<input class="fi" id="fbc" type="text" inputmode="email" maxlength="200" autocomplete="email" placeholder="E-Mail oder Telefon"></label>'+
+   '<label class="fl" for="fbc">E-Mail-Adresse für eine Antwort (optional)<input class="fi" id="fbc" type="email" inputmode="email" maxlength="200" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="name@beispiel.ch"></label>'+
    '<input type="text" id="fbw" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">'+
    '<p class="err" id="fberr" role="alert" hidden></p>'+
    '<div class="savebar"><button type="button" class="btn sec" data-close="1">Abbrechen</button><button type="submit" class="btn" id="fbsend">Senden</button></div></form></div></div>');
@@ -5042,11 +5042,12 @@ function sendFeedback(id,P){
   fbErr("");
   if(!f){fbErr("Bitte eine Kategorie wählen.");return}
   if(msg.length<5){fbErr("Bitte eine Nachricht eingeben (mindestens 5 Zeichen).");$("#fbm").focus();return}
+  if(ct&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(ct)){fbErr("Bitte eine gültige E-Mail-Adresse eingeben (z. B. name@beispiel.ch) oder das Feld leer lassen.");$("#fbc").focus();return}
   if($("#fbw").value){fbDone();return}
   var last=0;try{last=+localStorage.getItem(FBK)||0}catch(e){}
   if(Date.now()-last<30000){fbErr("Bitte kurz warten, bevor du eine weitere Nachricht sendest.");return}
   var btn=$("#fbsend");btn.disabled=true;btn.textContent="Wird gesendet …";
-  var body={category:f.value,message:msg,contact:ct||null,card_id:id||null,card_name:P?P.n.slice(0,160):null,app_version:"v152"};
+  var body={category:f.value,message:msg,contact:ct||null,card_id:id||null,card_name:P?P.n.slice(0,160):null,app_version:"v153"};
   fetch(SB_URL+"/rest/v1/feedback",{method:"POST",headers:{"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(body)})
    .then(function(r){if(!r.ok)throw new Error("http "+r.status);try{localStorage.setItem(FBK,String(Date.now()))}catch(e){}fbDone()})
    .catch(function(){btn.disabled=false;btn.textContent="Senden";fbErr("Senden nicht möglich (keine Verbindung oder Dienst nicht erreichbar). Deine Nachricht bleibt erhalten, bitte später erneut versuchen.")});
