@@ -625,7 +625,7 @@ html[data-fs] .brand h1{min-width:0}
 <h4>Rückmeldungen an den Host</h4>
 <p>Über „Feedback an den Host“ gesendete Nachrichten (Kategorie, Text, ggf. Bezug zur Karte und freiwillige E-Mail-Adresse) werden in einer Datenbank gespeichert und dem Host per E-Mail gemeldet. Sie dienen nur der Beantwortung und Weiterentwicklung der App. <b>Bitte keine Patientendaten, Namen oder identifizierbare Fallangaben eingeben.</b> Auf Wunsch werden Nachrichten gelöscht.</p>
 </div></details>
-      <p class="hint" style="text-align:center;margin:10px 0 0;font-size:11px">App-Version v158 · Daten: <span id="sbinfo">eingebaut</span></p>
+      <p class="hint" style="text-align:center;margin:10px 0 0;font-size:11px">App-Version v159 · Daten: <span id="sbinfo">eingebaut</span></p>
   </footer>
 </div>
 <nav id="tabs" class="tabbar" aria-label="Bereiche">
@@ -4989,9 +4989,10 @@ var EASE_OUT="cubic-bezier(0.23, 1, 0.32, 1)",EASE_DRAWER="cubic-bezier(0.32, 0.
 function reduced(){return window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches}
 function insetOf(r){return "inset("+r.top+"px "+(innerWidth-r.right)+"px "+(innerHeight-r.bottom)+"px "+r.left+"px round 26px)"}
 var FULL="inset(0px 0px 0px 0px round 0px)";
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&pending){var p=pending;setTimeout(function(){if(pending===p){try{p.anim.finish()}catch(x){dropCover()}}},120)}});
 function dropCover(){if(cov){cov.remove();cov=null}pending=null}
 function makeCover(style){dropCover();cov=document.createElement("div");cov.className="cover";cov.style.cssText=style;document.body.appendChild(cov);return cov}
-function fadeCover(el){el.animate([{opacity:1},{opacity:0}],{duration:180,easing:"ease",fill:"forwards"}).onfinish=function(){if(cov===el)dropCover()}}
+function fadeCover(el){el.animate([{opacity:1},{opacity:0}],{duration:180,easing:"ease",fill:"forwards"}).onfinish=function(){if(cov===el)dropCover()};setTimeout(function(){if(cov===el)dropCover()},500)}
 function enter(){
   var m=$("#main");m.classList.remove("enter");void m.offsetWidth;m.classList.add("enter");
   clearTimeout(enter.t);enter.t=setTimeout(function(){m.classList.remove("enter")},500);
@@ -5005,11 +5006,16 @@ function openLib(f,el){
   if(!rect||reduced()||!document.body.animate){dropCover();show();return}
   var c=makeCover(tileStyle(f)),a=c.animate([{clipPath:insetOf(rect)},{clipPath:FULL}],{duration:300,easing:EASE_DRAWER,fill:"both"});
   pending={anim:a};
-  a.onfinish=function(){pending=null;show();fadeCover(c)};
+  var pa={anim:a};pending=pa;
+  a.onfinish=function(){if(pending!==pa)return;pending=null;show();fadeCover(c)};
+  /* Sicherung: haengt die Animation (Hintergrund, Energiesparmodus), trotzdem oeffnen */
+  setTimeout(function(){if(pending===pa){pending=null;try{a.cancel()}catch(e){}dropCover();show()}},650);
 }
 /* Zurueck waehrend des Oeffnens: dieselbe Bewegung laeuft rueckwaerts */
 function abortOpen(){
-  var p=pending,c=cov;p.anim.onfinish=function(){if(cov===c)dropCover()};p.anim.reverse();
+  var p=pending,c=cov;p.anim.onfinish=function(){if(cov===c)dropCover()};
+  try{p.anim.reverse()}catch(e){dropCover();return}
+  setTimeout(function(){if(pending===p||cov===c)dropCover()},600);
 }
 function closeLib(fromHistory){
   if(pending){abortOpen();return}
@@ -5025,6 +5031,7 @@ function closeLib(fromHistory){
     else{
       var r=el.getBoundingClientRect(),c=makeCover(tileStyle(f));
       c.animate([{clipPath:FULL,opacity:1},{opacity:1,offset:.65},{clipPath:insetOf(r),opacity:0}],{duration:240,easing:EASE_DRAWER,fill:"both"}).onfinish=function(){if(cov===c)dropCover()};
+      setTimeout(function(){if(cov===c)dropCover()},600);
     }
   }
   try{if(!fromHistory&&location.hash==="#sparte")history.back()}catch(e){}
@@ -5327,7 +5334,7 @@ function sendFeedback(id,P){
   var last=0;try{last=+localStorage.getItem(FBK)||0}catch(e){}
   if(Date.now()-last<30000){fbErr("Bitte kurz warten, bevor du eine weitere Nachricht sendest.");return}
   var btn=$("#fbsend");btn.disabled=true;btn.textContent="Wird gesendet …";
-  var body={category:f.value,message:msg,contact:ct||null,card_id:id||null,card_name:P?P.n.slice(0,160):null,app_version:"v158"};
+  var body={category:f.value,message:msg,contact:ct||null,card_id:id||null,card_name:P?P.n.slice(0,160):null,app_version:"v159"};
   fetch(SB_URL+"/rest/v1/feedback",{method:"POST",headers:{"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(body)})
    .then(function(r){if(!r.ok)throw new Error("http "+r.status);try{localStorage.setItem(FBK,String(Date.now()))}catch(e){}fbDone()})
    .catch(function(){btn.disabled=false;btn.textContent="Senden";fbErr("Senden nicht möglich (keine Verbindung oder Dienst nicht erreichbar). Deine Nachricht bleibt erhalten, bitte später erneut versuchen.")});
