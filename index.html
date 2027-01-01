@@ -625,7 +625,7 @@ html[data-fs] .brand h1{min-width:0}
 <h4>Rückmeldungen an den Host</h4>
 <p>Über „Feedback an den Host“ gesendete Nachrichten (Kategorie, Text, ggf. Bezug zur Karte und freiwillige E-Mail-Adresse) werden in einer Datenbank gespeichert und dem Host per E-Mail gemeldet. Sie dienen nur der Beantwortung und Weiterentwicklung der App. <b>Bitte keine Patientendaten, Namen oder identifizierbare Fallangaben eingeben.</b> Auf Wunsch werden Nachrichten gelöscht.</p>
 </div></details>
-      <p class="hint" style="text-align:center;margin:10px 0 0;font-size:11px">App-Version v157 · Daten: <span id="sbinfo">eingebaut</span></p>
+      <p class="hint" style="text-align:center;margin:10px 0 0;font-size:11px">App-Version v158 · Daten: <span id="sbinfo">eingebaut</span></p>
   </footer>
 </div>
 <nav id="tabs" class="tabbar" aria-label="Bereiche">
@@ -1039,7 +1039,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
 <script>
 /* ---------- Daten ---------- */
 var T=function(t,k,s){return [t,k,s||""]};
-var GROUPS=["Notfall","Neurologie / HNO","Innere Medizin","Gyn / Pädiatrie","Infektionskrankheiten","Seltene Erkrankungen"];
+var GROUPS=["Notfall","Neurologie / HNO","Innere Medizin","Gyn / Pädiatrie","Infektionskrankheiten","Seltene Erkrankungen","Chirurgie / Orthopädie"];
 var BASE=[
 {id:"beck",n:"Herzbeuteltamponade (Herztamponade)",eig:"Beck-Trias, Perikardtamponade, Kardiale Tamponade",g:0,
  t:[T("Hypotonie","Druck tief","blutdruck niedrig rr niedrig sehr niedriger blutdruck schock kreislaufkollaps perikardtamponade kardiale tamponade"),T("Halsvenenstauung","Halsvenen dick","jvd gestaute halsvenen obere einflussstauung venenstauung"),T("Leise Herztöne","Herz stumm","gedämpfte herztöne abgeschwächte herztöne")],
@@ -1068,7 +1068,7 @@ var BASE=[
  x:"CT, engmaschig Pupillen und GCS, ICP-Messung auf der Intensivstation.",
  th:"Oberkörper 30°, Normoxie und Normoventilation, Osmotherapie (Mannitol/hypertone NaCl), Liquordrainage bzw. neurochirurgische Entlastung.",
  mk:"Spätzeichen, Einklemmung droht. Den Hypertonus nicht blind senken."},
-{id:"letal",n:"Polytrauma (Schweres Trauma)",eig:"Letale / tödliche Trias, Schockraum",g:0,
+{id:"letal",n:"Polytrauma (Schweres Trauma)",eig:"Letale / tödliche Trias, Schockraum",g:6,u:true,
  t:[T("Hypothermie","Unterkühlung","auskühlung untertemperatur kälte kerntemperatur zeichen a"),T("Azidose","Übersäuerung des Blutes","ph niedrig laktat base excess zeichen b"),T("Koagulopathie","Gestörte Blutgerinnung","gerinnung kaputt blutung gerinnungsstörung diffuse blutung ptt inr zeichen c")],
  m:["HAK","Hypothermie · Azidose · Koagulopathie"],
  f:["Blutverlust → Schock","Kälte ⇄ Säure ⇄ Gerinnung ↓","Blutung nimmt zu","Teufelskreis"],
@@ -1305,7 +1305,7 @@ var BASE=[
  x:"Blutdruck, Urin-Eiweiß/Kreatinin, Thrombozyten, Leberwerte, LDH, Kreatinin, sFlt-1/PlGF-Ratio, CTG und Doppler.",
  th:"Antihypertensiva (Labetalol, Nifedipin, Methyldopa), Magnesiumsulfat bei Eklampsie bzw. zur Prophylaxe, Entbindung als kausale Therapie.",
  mk:"Cephalgie plus Sehstörung plus Oberbauchschmerz: drohende Eklampsie oder HELLP."},
-{id:"invag",n:"Invagination (Intussuszeption)",eig:"Klassische Trias",g:3,
+{id:"invag",n:"Invagination (Intussuszeption)",eig:"Klassische Trias",g:6,
  t:[T("Koliken","Plötzliche Bauchkrämpfe","kolikartige bauchschmerzen plötzlich einsetzend wellenförmige schmerzattacken schreiattacken schrilles schreien beschwerdefreie intervalle"),T("Himbeergelee-Stuhl","Blutig-schleimiger Stuhl","blutig schleimiger stuhl blutig-schleimige stühle johannisbeergelee"),T("Tastbare Walze","Wurst im Bauch","tumor abdomen walze walzenförmige raumforderung wurstförmige struktur rechter mittelbauch oberbauch")],
  m:["KHW","Kolik · Himbeergelee · Walze"],
  f:["Darm stülpt sich ein","Venöse Stauung, Ischämie","Kolik · Blut · Walze","Reposition"],
@@ -1395,7 +1395,7 @@ var BASE=[
  x:"Rechtsherzkatheter (mPAP über 20 mmHg, PAWP höchstens 15 mmHg, PVR über 2 Wood-Einheiten), Echokardiografie, NT-proBNP. Ausschluss anderer PH-Gruppen (Links-Herz, Lunge, CTEPH). Orphanet (ORPHA:182090): Die Diagnose erfordert die Rechtsherzkatheteruntersuchung (mittlerer PAP in Ruhe >25 mmHg bei normalem Verschlussdruck); Echo, EKG und Röntgen-Thorax dienen der Abklärung.",
  th:"PAH-spezifische Therapie nach Risikostratifizierung: Endothelin-Rezeptor-Antagonisten, PDE-5-Hemmer oder sGC-Stimulatoren, Prostacyclin-Analoga oder Selexipag, meist als Kombination. Supportiv Diuretika und Sauerstoff.",
  mk:"Die Trias beschreibt den Mechanismus, nicht die Klinik. Die klinische Trias steht unter Pulmonale Hypertonie (Lungenhochdruck)."},
-{id:"leriche",n:"Leriche-Syndrom",eig:"Aortoiliakaler Verschluss, Aortenbifurkation",g:2,
+{id:"leriche",n:"Leriche-Syndrom",eig:"Aortoiliakaler Verschluss, Aortenbifurkation",g:6,
  t:[T("Claudicatio intermittens","Schaufensterkrankheit, Gesäß-/Beinschmerz beim Gehen","claudicatio schaufensterkrankheit belastungsschmerz gehen wadenschmerz oberschenkel gesäß krämpfe beidseitig pavk"),T("Abgeschwächte / fehlende Leistenpulse","Leistenpuls nicht tastbar","leistenpuls leistenpulse femoralispuls pulslos pulsstatus a femoralis pulse schwach"),T("Erektile Dysfunktion","Impotenz, Erektionsstörung","impotenz erektionsstörung potenzstörung potenz beckendurchblutung")],
  m:["CPE","Claudicatio · Pulse ↓ · Erektile Dysfunktion"],
  f:["Verschluss der Aortenbifurkation","Perfusion der Beine ↓","Perfusion des Beckens ↓","Claudicatio · Pulse ↓ · Erektile Dysfunktion","Gefäßchirurgie / Angiografie"],
@@ -1807,7 +1807,7 @@ var BASE=[
  x:"Biopsie (obere Atemwege, Lunge oder Niere), Histologie; ergänzend c-ANCA/PR3-ANCA und klinische Trias (Standardwissen).",
  th:"Siehe Eintrag Granulomatose mit Polyangiitis (klinisch). Leitlinie prüfen.",
  mk:"3 G: Gefäß, Granulom, Geographie (Landkarte)."},
-{id:"coxfug",n:"Coxitis fugax (Hüftschnupfen), Dreierkonstellation",eig:"Coxitis fugax, Hüftschnupfen, transiente Synovitis, flüchtige Hüftentzündung, kindliches Hinken, Hüftschmerz Kind, Hüftgelenkerguss, Hinken, Schonhaltung, Innenrotation eingeschränkt, Leistenschmerz, Knieschmerz Kind",g:3,
+{id:"coxfug",n:"Coxitis fugax (Hüftschnupfen), Dreierkonstellation",eig:"Coxitis fugax, Hüftschnupfen, transiente Synovitis, flüchtige Hüftentzündung, kindliches Hinken, Hüftschmerz Kind, Hüftgelenkerguss, Hinken, Schonhaltung, Innenrotation eingeschränkt, Leistenschmerz, Knieschmerz Kind",g:6,
  t:[T("Leitsymptome","Plötzliches Hinken bzw. Schonhaltung, meist einseitige Schmerzen in Hüfte, Leiste oder ausstrahlend ins Knie, schmerzhaft eingeschränkte Hüftbeweglichkeit (v. a. Innenrotation)","hinken schonhaltung hüftschmerz leistenschmerz knieschmerz innenrotation eingeschränkt hüftbeweglichkeit einseitig kind"),T("Typische Vorgeschichte","Kind ca. 3–10 Jahre, 1–3 Wochen nach harmlosem viralem Infekt (Atemwege, Magen-Darm), guter Allgemeinzustand, ohne hohes Fieber","vorgeschichte kind 3 bis 10 jahre infekt viral atemwegsinfekt magen darm guter allgemeinzustand kein hohes fieber"),T("Verlauf","Abakterielle (nicht eitrige) Reizung bzw. Gelenkerguss im Hüftgelenk, im Ultraschall sichtbar, heilt meist innerhalb von 1–2 Wochen folgenlos ab","verlauf abakteriell gelenkerguss hüftgelenk ultraschall folgenlos abheilen 1 bis 2 wochen reizerguss")],
  m:["LVV","Leitsymptom · Vorgeschichte · Verlauf; „Schnupfen im Gelenk“: nach dem Infekt läuft das Gelenk kurz über und trocknet von allein"],
  f:["Viraler Infekt 1–3 Wochen zuvor","Hinken + Hüft-/Leisten-/Knieschmerz, Innenrotation schmerzhaft","Ultraschall: Gelenkerguss (abakteriell)","Selbstlimitierend nach 1–2 Wochen","Septische Arthritis ausschließen (Fieber, Entzündungswerte)"],
@@ -2284,7 +2284,7 @@ var BASE=[
  x:"TEE (Vegetationen), mindestens 3 negative Blutkulturen, ANA, Anti-dsDNA, Antiphospholipid-Antikörper, Komplement; Embolie-Screening (MRT-Schädel bei neurologischen Zeichen).",
  th:"Behandlung der Grunderkrankung (SLE), Antikoagulation bei APS oder Embolien, Klappenchirurgie nur bei schwerer Funktionsstörung (Standardwissen). Leitlinie prüfen.",
  mk:"VSE: Vegetationen, SLE/APS, Embolie. Steril = Blutkulturen negativ = Libman-Sacks."},
-{id:"ogilvie",n:"Ogilvie-Syndrom (akute Kolonpseudoobstruktion)",eig:"Ogilvie-Syndrom, akute Kolonpseudoobstruktion, ACPO, Kolonpseudoobstruktion, Megakolon, Zäkumdilatation, Meteorismus, paralytischer Ileus, Neostigmin",g:2,u:true,
+{id:"ogilvie",n:"Ogilvie-Syndrom (akute Kolonpseudoobstruktion)",eig:"Ogilvie-Syndrom, akute Kolonpseudoobstruktion, ACPO, Kolonpseudoobstruktion, Megakolon, Zäkumdilatation, Meteorismus, paralytischer Ileus, Neostigmin",g:6,u:true,
  t:[T("Massive abdominelle Distension","Stark geblähtes Abdomen mit tympanitischem Klopfschall durch Gasansammlung im Dickdarm, vor allem Zäkum und Colon ascendens","massive abdominelle distension stark geblähtes abdomen mit tympanitischem klopfschall durch gasansammlung im dickdarm vor allem zäkum und colon ascendens"),T("Ileus-Symptomatik","Bauchschmerzen, Übelkeit, Erbrechen, Stuhl- und Windverhalt; bei einem Teil noch Flatus oder paradoxe Diarrhö","ileus symptomatik bauchschmerzen übelkeit erbrechen stuhl und windverhalt bei einem teil noch flatus oder paradoxe diarrhö"),T("Fehlen einer mechanischen Obstruktion","Bildgebung (CT, Abdomenübersicht) und Endoskopie zeigen Kolondilatation ohne anatomisches Hindernis oder Kalibersprung","fehlen einer mechanischen obstruktion bildgebung ct abdomenübersicht und endoskopie zeigen kolondilatation ohne anatomisches hindernis oder kalibersprung")],
  m:["DIO","Distension · Ileus-Klinik · Obstruktion fehlt; „Stau ohne Baustelle: Ampel ausgefallen, keine Sperre“"],
  f:["Autonome Dysbalance: Sympathikus ↑, Parasympathikus ↓","Kolonmotilität gestört (funktionell)","Dilatation Zäkum","Zäkum > 12 cm: Ischämie- und Perforationsrisiko","Neostigmin / Dekompression"],
@@ -2392,7 +2392,7 @@ var BASE=[
  x:"Magenentleerungsszintigraphie (Goldstandard), 13C-Atemtest, ÖGD/CT/MRT zum Ausschluss einer Obstruktion; vorher Opioide, Prokinetika und andere beeinflussende Medikamente pausieren.",
  th:"Siehe symptomatische Trias (Ernährung, Prokinetika, Antiemetika, Grunderkrankung). Leitlinie prüfen.",
  mk:"SOE: Symptome, Obstruktion aus, Entleerung verzögert."},
-{id:"boerhaave",n:"Boerhaave-Syndrom (Mackler-Trias)",eig:"Boerhaave-Syndrom, Mackler-Trias, Ösophagusruptur, spontane Ösophagusperforation, Hautemphysem, Vernichtungsschmerz, Mediastinitis, Erbrechen",g:0,u:true,
+{id:"boerhaave",n:"Boerhaave-Syndrom (Mackler-Trias)",eig:"Boerhaave-Syndrom, Mackler-Trias, Ösophagusruptur, spontane Ösophagusperforation, Hautemphysem, Vernichtungsschmerz, Mediastinitis, Erbrechen",g:6,u:true,
  t:[T("Schwallartiges Erbrechen","Heftiges Erbrechen als Auslöser","schwallartiges erbrechen heftiges erbrechen als auslöser"),T("Retrosternaler Vernichtungsschmerz","Akuter starker Thoraxschmerz","retrosternaler vernichtungsschmerz akuter starker thoraxschmerz"),T("Hautemphysem","Zervikal oder thorakal tastbares Knistern durch Luftaustritt ins Mediastinum","hautemphysem zervikal oder thorakal tastbares knistern durch luftaustritt ins mediastinum")],
  m:["EVH","Erbrechen · Vernichtungsschmerz · Hautemphysem; „Mackler: Mediastinum knistert“"],
  f:["Druckanstieg beim Erbrechen","Transmurale Ruptur aller Wandschichten","Luft + Magensaft ins Mediastinum","Mediastinitis, Sepsis","Sofort Chirurgie"],
@@ -3127,7 +3127,7 @@ var BASE=[
  th:"Vitamin-B12-Substitution (parenteral bei Resorptionsstörung oder Neurologie, sonst hochdosiert oral), Ursache klären und behandeln. Bei Typ-A-Gastritis Magenkarzinom- und Karzinoid-Risiko beachten. Aktuelle Leitlinien prüfen.",
  mk:"Eselsbrücke NHG: Nerven, Hämatologie, Gastro (Zunge). Analogie: B12 braucht den Intrinsic-Faktor als Taxi, fehlt das Taxi (Typ-A-Gastritis), kommt B12 nicht an. Cave: Neurologie kann auch ohne Anämie auftreten, deshalb kein Haken (keine strenge Trias)."},
 
-{id:"nekrfasz",n:"Nekrotisierende Fasziitis",eig:"Keine klassische Trias, diagnostische Trias der Frühsymptome",g:4,u:true,
+{id:"nekrfasz",n:"Nekrotisierende Fasziitis",eig:"Keine klassische Trias, diagnostische Trias der Frühsymptome",g:6,u:true,
  t:[T("Schmerz out of proportion","Extrem heftige Schmerzen, unverhältnismäßig zum oft geringen Hautbefund (wichtigstes Frühzeichen)","pain out of proportion schmerz unverhältnismäßig starke schmerzen hautbefund unauffällig frühzeichen nekrotisierende fasziitis weichteilinfektion"),T("Lokale Entzündungszeichen","Rasch zunehmende Schwellung (Ödem), Überwärmung, unscharf begrenzte Rötung","lokale entzündungszeichen schwellung ödem überwärmung unscharf begrenzte rötung erythem rasch fortschreitend"),T("Schwere systemische Entzündungszeichen","Plötzlich hohes Fieber, Schüttelfrost, Tachykardie, ausgeprägtes Krankheitsgefühl bis Sepsis","systemische entzündungszeichen hohes fieber schüttelfrost tachykardie krankheitsgefühl sepsis septischer schock")],
  m:["SOS","Schmerz out of proportion · Ödem/Erythem · Systemische Entzündung"],
  f:["Weichteilinfektion entlang der Faszie","Schmerz out of proportion","Lokal: Ödem, Überwärmung, Erythem","Systemisch: Fieber, Schüttelfrost, Tachykardie","SOS: sofort chirurgische Exploration, Antibiose, Intensiv"],
@@ -3137,7 +3137,7 @@ var BASE=[
  th:"Sofortige chirurgische Revision mit radikalem Debridement, Breitspektrum-Antibiose (Clindamycin zur Toxinhemmung erwägen), intensivmedizinische Stabilisierung und Sepsis-Management. Zeit entscheidet über Überleben und Extremitätenerhalt. Aktuelle Leitlinien und Hausstandard prüfen.",
  mk:"Eselsbrücke SOS: Schmerz out of proportion, Ödem/Erythem, Systemische Entzündung. Schmerz größer als Befund heißt Chirurg rufen. Cave: Frühphase oft nur Schmerz, NSAR können Zeichen maskieren. Keine offizielle Trias, deshalb kein Haken."},
 
-{id:"nekrfasz2",n:"Nekrotisierende Fasziitis, Spätzeichen (Hard Signs)",eig:"Keine klassische Trias, Spätzeichen mit sofortigem OP-Bedarf",g:4,u:true,
+{id:"nekrfasz2",n:"Nekrotisierende Fasziitis, Spätzeichen (Hard Signs)",eig:"Keine klassische Trias, Spätzeichen mit sofortigem OP-Bedarf",g:6,u:true,
  t:[T("Hämorrhagische Blasen und Nekrosen","Hämorrhagische Blasen (Bullae), livide bis schwarze Hautverfärbungen (Nekrosen)","hämorrhagische blasen bullae livide schwarze hautverfärbung nekrose hautnekrose spätzeichen hard signs nekrotisierende fasziitis"),T("Krepitation","Hautknistern durch Gasbildung im Gewebe","krepitation hautknistern gasbildung gas im gewebe knistern emphysem"),T("Sensibilitätsverlust (Anästhesie)","Anästhesie im betroffenen Areal durch Zerstörung der Hautnerven","sensibilitätsverlust anästhesie taubheit hautnerven zerstört gefühllos betroffenes areal")],
  m:["BKA","Bullae · Krepitation · Anästhesie"],
  f:["Fortschreitende Gewebenekrose","Hämorrhagische Bullae, Nekrosen","Gas im Gewebe: Krepitation","Hautnerven zerstört: Anästhesie","Sofort chirurgische Intervention"],
@@ -3157,7 +3157,7 @@ var BASE=[
  th:"Zeitkritisch: Plasmapherese zur Entfernung der Antikörper plus Glukokortikoide und Cyclophosphamid, Nierenersatzverfahren bei Nierenversagen, Rauchstopp und Noxen meiden. Beginn nicht durch die Biopsie verzögern. Aktuelle Leitlinien prüfen.",
  mk:"Eselsbrücke LNA: Lunge, Niere, Antikörper (Anti-GBM). Analogie: Die Basalmembran ist die Filterfolie in Lunge und Niere, die Antikörper löchern beide. Cave: Hämoptysen plus Hämaturie oder Kreatinin-Anstieg heißt pulmorenales Syndrom, sofort Nephrologie. Keine offizielle Trias, deshalb kein Haken."},
 
-{id:"cauda",n:"Cauda-equina-Syndrom (Kauda-Syndrom)",eig:"Keine starre Trias, typisches Leitsymptom-Muster, neurochirurgischer Notfall",g:1,u:true,
+{id:"cauda",n:"Cauda-equina-Syndrom (Kauda-Syndrom)",eig:"Keine starre Trias, typisches Leitsymptom-Muster, neurochirurgischer Notfall",g:6,u:true,
  t:[T("Blasen- und Mastdarmstörung","Neu aufgetretener, oft schmerzloser Harnverhalt, Überlaufblase, Inkontinenz oder Stuhlentleerungsstörung, teils sexuelle Dysfunktion","blasenstörung mastdarmstörung harnverhalt überlaufblase überlaufinkontinenz inkontinenz stuhlinkontinenz stuhlentleerungsstörung sexuelle dysfunktion schmerzlos kauda"),T("Reithosenanästhesie","Gefühlsstörung oder Taubheit an Gesäß, Damm (Perineum) und Oberschenkelinnenseiten (sakrale Dermatome)","reithosenanästhesie reithose taubheit gesäß damm perineum oberschenkel innenseite sakrale dermatome sensibilitätsstörung genital anal"),T("Motorische und sensible Beinausfälle","Paresen bis Lähmung der Beine, abgeschwächte oder fehlende Reflexe, oft starke Rücken- oder beidseitige Beinschmerzen","beinausfälle parese lähmung beine reflexe abgeschwächt fehlend rückenschmerzen beinschmerzen beidseitig ischialgie fußheberschwäche motorische sensible ausfälle")],
  m:["BRB","Blase/Darm · Reithose · Beine"],
  f:["Kompression der Cauda equina (meist mediane Diskushernie L4/5, L5/S1)","Blase/Darm: Harnverhalt, Überlaufblase, Inkontinenz","Reithose: sakrale Sensibilität gestört","Beine: Paresen, Areflexie, Schmerzen","Notfall-MRT, rasche operative Dekompression"],
@@ -3175,7 +3175,7 @@ var BASE=[
  x:"Ausschlussdiagnostik (Anamnese, Schlaftagebuch, Schlaflabor/Polysomnografie, MSLT, Bildgebung, Liquor, EEG); Abgrenzung zu Narkolepsie, Epilepsie, Enzephalitis, psychiatrischen Störungen. Orphanet (ORPHA:33543): Bildgebung, Liquor, Serologie normal; EEG-Verlangsamung (70 %) ohne epileptische Aktivität; funktionelle Bildgebung: Hypoperfusion thalamisch/hypothalamisch/frontotemporal.",
  th:"Symptomatisch, in der Episode Schutz und Begleitung; Lithium oder Stimulanzien in Einzelfällen (Standardwissen, Evidenz begrenzt). Leitlinie prüfen.",
  mk:"HHH: Hypersomnie, Hyperphagie, Hypersexualität. Analogie: Dornröschen schläft Wochen, wacht auf und plündert den Kühlschrank."},
-{id:"kts",n:"Karpaltunnelsyndrom (Kardinalsymptome)",eig:"Karpaltunnelsyndrom, KTS, N. medianus, Medianuskompression, Brachialgia paraesthetica nocturna, Thenaratrophie, Flaschenzeichen, Phalen, Hoffmann-Tinel, Engpasssyndrom, Handgelenk, Kribbeln nachts",g:1,
+{id:"kts",n:"Karpaltunnelsyndrom (Kardinalsymptome)",eig:"Karpaltunnelsyndrom, KTS, N. medianus, Medianuskompression, Brachialgia paraesthetica nocturna, Thenaratrophie, Flaschenzeichen, Phalen, Hoffmann-Tinel, Engpasssyndrom, Handgelenk, Kribbeln nachts",g:6,
  t:[T("Brachialgia paraesthetica nocturna","Nächtliche Schmerzen und Parästhesien der Hand, Besserung durch Schütteln (Flick-Zeichen)","brachialgia paraesthetica nocturna nächtliche schmerzen und parästhesien der hand besserung durch schütteln flick zeichen"),T("Sensibilitätsstörungen im Medianusgebiet","Kribbeln und Taubheit Daumen, Zeige- und Mittelfinger, radiale Ringfingerhälfte","sensibilitätsstörungen im medianusgebiet kribbeln und taubheit daumen zeige und mittelfinger radiale ringfingerhälfte"),T("Motorische Ausfälle (Spätsymptom)","Thenaratrophie, Schwäche der Daumenopposition, Flaschenzeichen","motorische ausfälle spätsymptom thenaratrophie schwäche der daumenopposition flaschenzeichen")],
  m:["BSM","Brachialgia nocturna · Sensibilität · Motorik; „Nachts kribbelt es, tags wird’s taub, am Ende schwindet der Daumenballen“"],
  f:["Retinaculum flexorum komprimiert N. medianus","Frühsymptom: nächtliche Parästhesien","Taubheit 3½ Finger (radial)","Spät: Thenaratrophie, Schwäche","Phalen, Hoffmann-Tinel, ENG"],
@@ -3193,7 +3193,7 @@ var BASE=[
  x:"Lumbalpunktion mit Messung des Eröffnungsdrucks, Tuschepräparat, Kryptokokken-Antigen in Liquor und Serum, Kultur; Bildgebung vor LP bei Hirndruckzeichen; HIV-Test.",
  th:"Induktion mit liposomalem Amphotericin B plus Flucytosin, dann Fluconazol; Hirndruck durch wiederholte Lumbalpunktionen senken; ART-Start verzögert (Standardwissen). Leitlinie prüfen.",
  mk:"KFB: Cephalgie, Fieber, Bewusstsein. Analogie: Der Pilz wächst im Dunkeln, langsam, schleichend, ohne laute Alarmzeichen (kein Meningismus)."},
-{id:"kubital",n:"Kubitaltunnelsyndrom (Ulnarisrinnensyndrom)",eig:"Kubitaltunnelsyndrom, Ulnarisrinnensyndrom, Sulcus-ulnaris-Syndrom, N. ulnaris, Krallenhand, Froment, Wartenberg, Hoffmann-Tinel, Ellenbogen-Flexionstest, Musikantenknochen, Kleinfinger, Engpasssyndrom",g:1,
+{id:"kubital",n:"Kubitaltunnelsyndrom (Ulnarisrinnensyndrom)",eig:"Kubitaltunnelsyndrom, Ulnarisrinnensyndrom, Sulcus-ulnaris-Syndrom, N. ulnaris, Krallenhand, Froment, Wartenberg, Hoffmann-Tinel, Ellenbogen-Flexionstest, Musikantenknochen, Kleinfinger, Engpasssyndrom",g:6,
  t:[T("Sensibilitätsstörungen ulnar","Kribbeln und Taubheit Kleinfinger und ulnare Ringfingerhälfte","sensibilitätsstörungen ulnar kribbeln und taubheit kleinfinger und ulnare ringfingerhälfte"),T("Schmerzen Ellenbogeninnenseite","Schmerzen am Sulcus ulnaris, oft bei Beugung oder Aufstützen","schmerzen ellenbogeninnenseite schmerzen am sulcus ulnaris oft bei beugung oder aufstützen"),T("Motorische Ausfälle","Schwäche der Handbinnenmuskeln, Krallenhand, Froment-Zeichen","motorische ausfälle schwäche der handbinnenmuskeln krallenhand froment zeichen")],
  m:["SSM","Sensibel · Schmerz · Motorik; „Musikantenknochen kribbelt, schmerzt, dann krallt die Hand“"],
  f:["N. ulnaris im Sulcus ulnaris komprimiert","1½ Finger ulnar kribbeln","Schmerz medialer Ellenbogen","Spät: Krallenhand, Interossei-Atrophie","Hoffmann-Tinel, Flexionstest, Froment"],
@@ -3202,7 +3202,7 @@ var BASE=[
  x:"Klinik (Hoffmann-Tinel am Sulcus, Ellenbogen-Flexionstest, Froment-, Wartenberg-Zeichen), Neurografie des N. ulnaris über dem Ellenbogen, Sonografie.",
  th:"Konservativ: Ellenbogenpolster, Nachtschiene in Streckung, Vermeidung von Druck und Dauerbeugung; operativ: Dekompression oder Verlagerung (Standardwissen). Leitlinie prüfen.",
  mk:"SSM: Sensibel, Schmerz, Motorik. Ulnaris = 1½ Finger, Medianus = 3½ Finger. „Musikantenknochen“ = der Nerv liegt blank im Sulcus."},
-{id:"zervrad",n:"Zervikale Radikulopathie (Symptom-Trias)",eig:"zervikale Radikulopathie, Zervikobrachialgie, HWS-Syndrom, Nervenwurzelkompression, Bandscheibenvorfall HWS, Kennmuskel, Bizepssehnenreflex, Trizepssehnenreflex, Spurling, Dejerine-Trias, C6, C7",g:1,
+{id:"zervrad",n:"Zervikale Radikulopathie (Symptom-Trias)",eig:"zervikale Radikulopathie, Zervikobrachialgie, HWS-Syndrom, Nervenwurzelkompression, Bandscheibenvorfall HWS, Kennmuskel, Bizepssehnenreflex, Trizepssehnenreflex, Spurling, Dejerine-Trias, C6, C7",g:6,
  t:[T("Sensibilitätsstörungen im Dermatom","Schmerzen, Kribbeln und Taubheit im Segment der betroffenen Wurzel (C6 Daumen, C7 Mittelfinger)","sensibilitätsstörungen im dermatom schmerzen kribbeln und taubheit im segment der betroffenen wurzel c6 daumen c7 mittelfinger"),T("Motorische Schwäche der Kennmuskeln","C5 Deltoideus, C6 Bizeps, C7 Trizeps, C8 Fingerbeuger","motorische schwäche der kennmuskeln c5 deltoideus c6 bizeps c7 trizeps c8 fingerbeuger"),T("Abgeschwächter Muskeleigenreflex","C5/C6 Bizepssehnenreflex, C7 Trizepssehnenreflex","abgeschwächter muskeleigenreflex c5 c6 bizepssehnenreflex c7 trizepssehnenreflex")],
  m:["DKR","Dermatom · Kennmuskel · Reflex; „Pick up sticks (C5/6), lay them straight (C7/8)“"],
  f:["Wurzel am Foramen intervertebrale komprimiert","Meist C6 oder C7 (Bandscheibe, Spondylose)","Dermatom + Kennmuskel + Reflex","Spurling-Test provoziert","Dejerine: Husten, Niesen, Pressen"],
@@ -3229,7 +3229,7 @@ var BASE=[
  x:"Siehe Labor-Trias: engmaschig Kreatinin, Elektrolyte, Urat; EKG-Monitoring, Urinausscheidung bilanzieren.",
  th:"Notfall: Monitoring, Hydrierung, Rasburicase, Hyperkaliämie-Therapie nach Schema, Dialyse bei Oligurie oder therapierefraktären Entgleisungen (MSD/AMBOSS). Leitlinie prüfen.",
  mk:"NHK: Niere, Herz, Krampf. Merke: Labor-Trias zeigt die Ursache (KUP), klinische Trias den Schaden (NHK)."},
-{id:"meralgia",n:"Meralgia paraesthetica (klassische Trias)",eig:"Meralgia paraesthetica, Bernhardt-Roth-Syndrom, Inguinaltunnelsyndrom, N. cutaneus femoris lateralis, Oberschenkel Taubheit, Jeans-Syndrom, Leistenband, Hypotrichose",g:1,
+{id:"meralgia",n:"Meralgia paraesthetica (klassische Trias)",eig:"Meralgia paraesthetica, Bernhardt-Roth-Syndrom, Inguinaltunnelsyndrom, N. cutaneus femoris lateralis, Oberschenkel Taubheit, Jeans-Syndrom, Leistenband, Hypotrichose",g:6,
  t:[T("Neuropathische Schmerzen ventrolateraler Oberschenkel","Brennende, ziehende Schmerzen an der Außenseite des Oberschenkels","neuropathische schmerzen ventrolateraler oberschenkel brennende ziehende schmerzen an der außenseite des oberschenkels"),T("Sensibilitätsstörungen","Taubheit, Kribbeln, Hypästhesie im Versorgungsgebiet","sensibilitätsstörungen taubheit kribbeln hypästhesie im versorgungsgebiet"),T("Fehlende motorische Ausfälle","Rein sensibler Nerv: Kraft und Reflexe normal","fehlende motorische ausfälle rein sensibler nerv kraft und reflexe normal")],
  m:["SSN","Schmerz · Sensibel · Null Motorik; „Jeans zu eng, Oberschenkel brennt, Kraft bleibt“"],
  f:["N. cutaneus femoris lateralis unter dem Leistenband komprimiert","Rein sensibel","Brennen + Taubheit lateraler Oberschenkel","Keine Parese, Reflexe normal","Auslöser: Übergewicht, enge Kleidung, Schwangerschaft"],
@@ -3265,7 +3265,7 @@ var BASE=[
  x:"Nasopharyngoskopie mit Biopsie, MRT von Nasopharynx und Schädelbasis, Staging (CT/PET), EBV-Serologie als Zusatz.",
  th:"Radiochemotherapie (primär), selten Operation; Nachsorge in Tumorboard (MSD/Standardwissen). Leitlinie prüfen.",
  mk:"STG: Schwerhörigkeit, Trigeminus, Gaumensegel. Analogie: Der Tumor sitzt wie ein Pfropf hinter der Nase und drückt auf Ohr, Gesicht und Gaumen."},
-{id:"morton",n:"Morton-Neuralgie (Morton-Neurom, Symptom-Trias)",eig:"Morton-Neuralgie, Morton-Neurom, Morton-Metatarsalgie, interdigitales Neurom, Vorfußschmerz, Metatarsalgie, Klingelknopfzeichen, Mulder-Zeichen, Hohmann-Handgriff, perineurale Fibrose, Fremdkörpergefühl",g:1,
+{id:"morton",n:"Morton-Neuralgie (Morton-Neurom, Symptom-Trias)",eig:"Morton-Neuralgie, Morton-Neurom, Morton-Metatarsalgie, interdigitales Neurom, Vorfußschmerz, Metatarsalgie, Klingelknopfzeichen, Mulder-Zeichen, Hohmann-Handgriff, perineurale Fibrose, Fremdkörpergefühl",g:6,
  t:[T("Belastungsabhängige Vorfußschmerzen","Stechend, elektrisierend oder brennend beim Gehen, Abrollen und in engen Schuhen, Ausstrahlung in die Zehen","belastungsabhängige vorfußschmerzen stechend elektrisierend oder brennend beim gehen abrollen und in engen schuhen ausstrahlung in die zehen"),T("Parästhesien und Taubheit","Kribbeln oder Taubheit an den einander zugewandten Seiten zweier Zehen","parästhesien und taubheit kribbeln oder taubheit an den einander zugewandten seiten zweier zehen"),T("Fremdkörpergefühl","Gefühl, auf einer Erbse, einem Stein oder einer Falte im Strumpf zu laufen","fremdkörpergefühl gefühl auf einer erbse einem stein oder einer falte im strumpf zu laufen")],
  m:["BPF","Belastungsschmerz · Parästhesie · Fremdkörper; „Erbse im Schuh“"],
  f:["Chronische Kompression des N. digitalis plantaris communis","Perineurale Fibrose (kein echter Tumor)","Meist zwischen Metatarsale III und IV","Enge Schuhe, Spreizfuß","Schmerz beim Abrollen, Zehen kribbeln"],
@@ -3292,7 +3292,7 @@ var BASE=[
  x:"Antikörper gegen CASPR2/LGI1 (Serum, Liquor), EMG (Neuromyotonie/Myokymie-Entladungen), Video-Polysomnografie (Agrypnia excitata), MRT, Tumorsuche (CT Thorax: Thymom), Liquor.",
  th:"Immuntherapie (Steroide, IVIG, Plasmapherese, bei Bedarf Rituximab), Thymomresektion bzw. Tumortherapie, symptomatisch Natriumkanalblocker (z. B. Carbamazepin) gegen Neuromyotonie (StatPearls/Standardwissen). Leitlinie prüfen.",
  mk:"NDE: Neuromyotonie, Dysautonomie, Enzephalopathie. Analogie: Die Leitungen stehen unter Dauerstrom, die Heizung (Schweiß) läuft heiß, das Licht im Hirn geht nie aus."},
-{id:"wilkie",n:"Wilkie-Syndrom (A.-mesenterica-superior-Syndrom)",eig:"Wilkie, SMAS, AMS-Syndrom, cast syndrome, aortomesenteriale Kompression, hoher Ileus, Duodenalstenose",g:2,
+{id:"wilkie",n:"Wilkie-Syndrom (A.-mesenterica-superior-Syndrom)",eig:"Wilkie, SMAS, AMS-Syndrom, cast syndrome, aortomesenteriale Kompression, hoher Ileus, Duodenalstenose",g:6,
  t:[T("Postprandiale Oberbauchschmerzen","Schmerzen nach dem Essen, schlimmer in Rückenlage","postprandiale oberbauchschmerzen schmerzen nach dem essen, schlimmer in rückenlage epigastrische schmerzen"),T("Galliges Erbrechen","Erbrechen bringt vorübergehend Linderung","galliges erbrechen erbrechen bringt vorübergehend linderung übelkeit schwallartig"),T("Gewichtsverlust","Food fear, Verlust des mesenterialen Fettpolsters","gewichtsverlust food fear, verlust des mesenterialen fettpolsters abnahme kachexie")],
  m:["SEG", "Schmerz · Erbrechen · Gewichtsverlust; „Nussknacker am Duodenum: Aorta und AMS klemmen zu“"],
  f:["Gewichtsverlust", "Mesenteriales Fett ↓", "Winkel Aorta–AMS enger", "Duodenum (D3) komprimiert", "Essen → Schmerz, Erbrechen", "Weiterer Gewichtsverlust"],
@@ -3436,7 +3436,7 @@ var BASE=[
  x:"Blutbild, Retikulozyten, LDH, Haptoglobin, indirektes Bilirubin, Blutausstrich (Sphärozyten), MCHC, direkter Coombs-Test negativ, EMA-Test, ggf. Gendiagnostik.",
  th:"Folsäure-Substitution, bei Bedarf Transfusionen; bei schwerer Form (Splenektomie, möglichst subtotal, nicht vor dem 6. Lebensjahr) mit Impfungen und Penicillin-Prophylaxe (Flexikon/MSD). Leitlinie prüfen.",
  mk:"AIS: Anämie, Ikterus, Splenomegalie. Analogie: Kugeln statt Scheiben rollen nicht durch das Milz-Sieb, bleiben hängen und werden aussortiert, die Milz schwillt an."},
-{id:"tos",n:"Thoracic-Outlet-Syndrom (TOS)",eig:"Thoracic-Outlet-Syndrom, TOS, Schultergürtel-Kompressionssyndrom, Skalenussyndrom, Halsrippensyndrom, Hyperabduktionssyndrom, Kostoklavikularsyndrom, Pectoralis-minor-Syndrom, Plexus brachialis, Arteria subclavia, Vena subclavia, Paget-von-Schroetter",g:1,
+{id:"tos",n:"Thoracic-Outlet-Syndrom (TOS)",eig:"Thoracic-Outlet-Syndrom, TOS, Schultergürtel-Kompressionssyndrom, Skalenussyndrom, Halsrippensyndrom, Hyperabduktionssyndrom, Kostoklavikularsyndrom, Pectoralis-minor-Syndrom, Plexus brachialis, Arteria subclavia, Vena subclavia, Paget-von-Schroetter",g:6,
  t:[T("Neurogenes TOS (nTOS)","Plexus brachialis (C8–Th1): Schmerz, Parästhesien ulnar, später Atrophie der Handmuskeln","neurogenes tos ntos plexus brachialis schmerz parästhesie ulnar ringfinger kleinfinger handmuskulatur atrophie nacken schulter"),T("Arterielles TOS (aTOS)","A. subclavia: Blässe, Kältegefühl, Claudicatio, abgeschwächter Radialispuls","arterielles tos atos arteria subclavia blässe kälte claudicatio ischämie radialispuls abgeschwächt"),T("Venöses TOS (vTOS)","V. subclavia: Schwellung, Schweregefühl, Zyanose, Venenzeichnung (Paget-von-Schroetter)","venöses tos vtos vena subclavia schwellung arm zyanose venenzeichnung paget schroetter thrombose")],
  m:["NAV","Nerv · Arterie · Vene; „das Navi führt durch die enge Straße“"],
  f:["Enge obere Thoraxapertur (Halsrippe, Muskeln, Fibrose)","Kompression von Plexus, Arterie und/oder Vene","Neurogen ≈ 95 % · venös 2–3 % · arteriell < 1 % (Orphanet)","Schmerz und Parästhesie / Blässe / Schwellung","Physiotherapie, bei schwerem Verlauf Operation"],
@@ -3445,7 +3445,7 @@ var BASE=[
  x:"Kein bestätigender Test, Diagnose klinisch (Orphanet; MSD: diagnostische Methoden nicht etabliert). Sonografisches Keil-Sichel-Zeichen bei supraklavikulärem TOS (Flexikon). Orphanet (ORPHA:97330).",
  th:"Physiotherapie, Analgetika, bei schwerem Verlauf Operation (MSD).",
  mk:"NAV: Nerv, Arterie, Vene. Analogie: drei Leitungen in einem Rohr. Wird das Rohr gequetscht, fällt je nach Leitung Strom (Nerv), Zufluss (Arterie) oder Abfluss (Vene) aus. Merke: neurogen ≈ 95 %, Halsrippe möglich."},
-{id:"tos2",n:"Thoracic-Outlet-Syndrom, Engstellen",eig:"Thoracic-Outlet-Syndrom, Skalenuslücke, Kostoklavikularraum, Korakopektoralraum, Pectoralis-minor-Lücke, Hyperabduktion, Halsrippe, 1. Rippe",g:1,
+{id:"tos2",n:"Thoracic-Outlet-Syndrom, Engstellen",eig:"Thoracic-Outlet-Syndrom, Skalenuslücke, Kostoklavikularraum, Korakopektoralraum, Pectoralis-minor-Lücke, Hyperabduktion, Halsrippe, 1. Rippe",g:6,
  t:[T("Skalenuslücke","Zwischen M. scalenus anterior, M. scalenus medius und 1. Rippe: Plexus brachialis und A. subclavia","skalenuslücke skalenus scalenus anterior medius erste rippe hintere lücke halsrippe"),T("Kostoklavikularraum","Zwischen Klavikula und 1. Rippe: Nerv, Arterie und Vene","kostoklavikularraum kostoklavikulär klavikula schlüsselbein erste rippe"),T("Korakopektoralraum","Unter Processus coracoideus und Sehne des M. pectoralis minor (Pectoralis-minor-Lücke)","korakopektoralraum pectoralis minor lücke processus coracoideus hyperabduktion")],
  m:["SKK","Skalenus · Klavikula · Korako; von hinten nach vorn („Schulter-Klemm-Kette“)"],
  f:["Drei Engstellen im Schultergürtel","Skalenuslücke (hinten oben)","Kostoklavikularraum (Mitte)","Korakopektoralraum (vorn unten)","Hyperabduktion verengt den Korakopektoralraum"],
@@ -3535,7 +3535,7 @@ var BASE=[
  x:"Nachweis erhöhter Homogentisinsäure im Urin (MSD: > 4–8 g/24 h). Orphanet (ORPHA:56).",
  th:"Keine wirksame kausale Therapie; symptomatisch, laut MSD kann Ascorbinsäure 1 g/d die Pigmentablagerung vermindern.",
  mk:"UOA: Urin, Ochronose, Arthropathie. Analogie: Der Körper „rostet“ – das Abbauprodukt oxidiert wie ein angeschnittener Apfel, im Urin und im Knorpel."},
-{id:"unhappy",n:"Unhappy Triad (Knie)",eig:"Unhappy Triad, O'Donoghue-Trias, vorderes Kreuzband, Innenband, Innenmeniskus, Knieverletzung, Valgustrauma",g:5,
+{id:"unhappy",n:"Unhappy Triad (Knie)",eig:"Unhappy Triad, O'Donoghue-Trias, vorderes Kreuzband, Innenband, Innenmeniskus, Knieverletzung, Valgustrauma",g:6,
  t:[T("Ruptur des vorderen Kreuzbands","Instabilität, positiver Lachman-Test","vorderes kreuzband vkb acl ruptur lachman instabilität"),T("Ruptur des medialen Kollateralbands","Valgus-Aufklappbarkeit, Druckschmerz medial","innenband mcl kollateralband valgus aufklappbar medial"),T("Läsion des medialen Meniskus","Blockierung, Klicken, positiver McMurray-Test","innenmeniskus meniskus läsion mcmurray apley blockierung")],
  m:["VIM", "Vorderes Kreuzband · Innenband · Meniskus; „VIM: Valgus Imponiert Mehrfach“"],
  f:["Valgusstress am Knie", "Riss des Innenbands", "Riss des vorderen Kreuzbands", "Läsion des Innenmeniskus", "Hämarthros, Instabilität"],
@@ -3544,7 +3544,7 @@ var BASE=[
  x:"Klinisch mit Lachman-, Valgusstress- und Meniskustests (McMurray, Apley); Röntgen zum Frakturausschluss, MRT bei Bedarf; Stresstests oft erst nach 2–3 Tagen aussagekräftig (MSD).",
  th:"Leichte Verletzungen PRICE und frühe Mobilisation; schwere Verletzungen Schienung/Kniesperre, orthopädische Überweisung, ggf. Operation (MSD).",
  mk:"VIM: Vorderes Kreuzband, Innenband, Meniskus. Analogie: Drei Stoßdämpfer reißen im gleichen Moment, wenn der Fuß fest steht und das Knie nach innen knickt."},
-{id:"rigler",n:"Gallensteinileus (Rigler-Trias)",eig:"Gallensteinileus, Rigler-Trias, Aerobilie, Dünndarmileus, ektoper Gallenstein, biliodigestive Fistel, Miserere",g:0,u:true,
+{id:"rigler",n:"Gallensteinileus (Rigler-Trias)",eig:"Gallensteinileus, Rigler-Trias, Aerobilie, Dünndarmileus, ektoper Gallenstein, biliodigestive Fistel, Miserere",g:6,u:true,
  t:[T("Aerobilie","Luft in den Gallenwegen","aerobilie luft gallenwege gallengänge pneumobilie"),T("Dünndarmileus","Dilatierte Dünndarmschlingen, Spiegel","dünndarmileus mechanischer ileus spiegel dilatation obstruktion"),T("Ektoper Gallenstein","Verkalkter Stein im Dünndarm, meist terminales Ileum","ektoper gallenstein verkalkt steinschatten terminales ileum")],
  m:["ADE", "Aerobilie · Dünndarmileus · Ektoper Stein; „ADE: Luft in den Gallenwegen – Stein auf Reisen“"],
  f:["Cholezystolithiasis → Gallenblasenentzündung", "Biliodigestive Fistel", "Stein wandert ins Ileum", "Aerobilie · Ileus · Stein im Röntgenbild", "Notfall-OP mit Enterotomie"],
@@ -3553,7 +3553,7 @@ var BASE=[
  x:"Abdomenübersichtsaufnahme mit Rigler-Trias; Abdominal-CT zeigt Fistel und Gallenblasenveränderungen (Flexikon).",
  th:"Notfallmäßige Operation mit Steinextraktion nach Enterotomie (Letalität ca. 10 %), bei Ischämie oder Perforation Segmentresektion, ggf. zweizeitig Fistelsanierung und Cholezystektomie (Flexikon).",
  mk:"ADE: Aerobilie, Dünndarmileus, Ektoper Stein. Analogie: Ein Stein bricht durch die Wand und rollt als Pfropf durch den Darm – das Röntgenbild verrät Luft am falschen Ort."},
-{id:"aaa",n:"Rupturiertes Bauchaortenaneurysma",eig:"Bauchaortenaneurysma, AAA, Aortenruptur, abdominelles Aortenaneurysma, pulsierende Raumforderung, Schock",g:0,u:true,
+{id:"aaa",n:"Rupturiertes Bauchaortenaneurysma",eig:"Bauchaortenaneurysma, AAA, Aortenruptur, abdominelles Aortenaneurysma, pulsierende Raumforderung, Schock",g:6,u:true,
  t:[T("Plötzlicher Bauch-/Rücken-/Flankenschmerz","Vernichtungsschmerz, oft in den Rücken ausstrahlend","bauchschmerz rückenschmerz flankenschmerz vernichtungsschmerz plötzlich aorta"),T("Pulsierende abdominelle Raumforderung","Palpabler Tumor mit Pulsation, systolisches Geräusch","pulsierende raumforderung abdomen aneurysma pulsation strömungsgeräusch"),T("Hypotonie / Schock","Tachykardie, Synkope, hämorrhagischer Schock","hypotonie schock tachykardie synkope kreislauf blutdruckabfall")],
  m:["SPS", "Schmerz · Pulsation · Schock; „SPS: Schmerz, Puls-Tumor, Schock – sofort Schnitt“"],
  f:["Aortendurchmesser ≥ 3 cm", "Wandspannung ↑, Ruptur", "Retroperitoneale Blutung", "Schmerz · Pulsation · Schock", "Sofort EVAR oder offene OP"],
@@ -3589,7 +3589,7 @@ var BASE=[
  x:"Hochauflösende Ösophagusmanometrie als bevorzugter Test; Breischluck und Endoskopie ergänzend (MSD Profi).",
  th:"Pneumatische Ballondilatation, Myotomie (Heller), perorale endoskopische Myotomie (POEM), manchmal Botulinumtoxin (MSD).",
  mk:"RIA: Ruhedruck, IRP, Aperistaltik. Analogie: Eine Schleuse, die dauernd zu ist und nicht mehr pumpt."},
-{id:"boerhaave2",n:"Boerhaave-Syndrom, Anderson-Trias",eig:"Anderson-Trias, Boerhaave-Syndrom, Ösophagusruptur, Tachypnoe, Abwehrspannung, subkutanes Emphysem",g:0,u:true,
+{id:"boerhaave2",n:"Boerhaave-Syndrom, Anderson-Trias",eig:"Anderson-Trias, Boerhaave-Syndrom, Ösophagusruptur, Tachypnoe, Abwehrspannung, subkutanes Emphysem",g:6,u:true,
  t:[T("Tachypnoe","Schnelle Atmung","tachypnoe atemfrequenz schnelle atmung"),T("Abdominelle Abwehrspannung","Mit Schmerzen im unteren Thorax oder Epigastrium","abwehrspannung epigastrium unterer thorax abdomen schmerz"),T("Subkutanes Emphysem","Knistern der Haut (Hautemphysem)","subkutanes emphysem hautemphysem knistern")],
  m:["TAE", "Tachypnoe · Abwehrspannung · Emphysem; „TAE: Tempo, Abwehr, Emphysem“"],
  f:["Ösophagusruptur", "Mediastinum und Pleura betroffen", "Tachypnoe · Abwehrspannung · Hautemphysem", "Nicht pathognomonisch", "Sofort Chirurgie"],
@@ -3841,7 +3841,7 @@ var BASE=[
  x:"Röntgen (Osteosklerose, Sandwichwirbel, Knochen-im-Knochen), Blutbild, Kalzium, Genanalyse; Augen- und Audiologie-Kontrolle bei Hirnnervenbeteiligung.",
  th:"Schwere infantile Form: hämatopoetische Stammzelltransplantation; sonst supportiv (Transfusionen, Frakturversorgung, Dekompression der Nervenkanäle) (Leitlinie prüfen).",
  mk:"MFH: Mark, Fraktur, Hirnnerven. Marmor = hart, aber spröde."},
-{id:"borchardt",n:"Borchardt-Trias (akuter Magenvolvulus)",eig:"Borchardt-Trias, Magenvolvulus, Magendrehung, Hiatushernie, paraösophageale Hernie, Würgen ohne Erbrechen, Magensonde, Closed-Loop, Notfall",g:0,u:true,
+{id:"borchardt",n:"Borchardt-Trias (akuter Magenvolvulus)",eig:"Borchardt-Trias, Magenvolvulus, Magendrehung, Hiatushernie, paraösophageale Hernie, Würgen ohne Erbrechen, Magensonde, Closed-Loop, Notfall",g:6,u:true,
  t:[T("Akute epigastrische Schmerzen und Schwellung","Plötzlich starke Schmerzen mit geblähtem Oberbauch (Meteorismus) durch Überdehnung des abgeschnürten Magens","epigastrium oberbauch schmerzen schwellung meteorismus geblähter akut magen überdehnung"),T("Unproduktiver Würgereiz","Starkes Würgen ohne Erbrechen von Mageninhalt, da die Kardia mechanisch verdreht ist","würgereiz würgen ohne erbrechen unproduktiv kardia verdrehung"),T("Magensonde nicht vorschiebbar","Eine nasogastrale Sonde gelingt nicht, da das Lumen am Übergang Ösophagus zu Magen verschlossen ist","magensonde nicht vorschiebbar nasogastral sonde lumen verschlossen ösophagus")],
  m:["SWS", "Schmerz · Würgen · Sonde; „Borchardt: SWS – Schmerz, Würgen, Sonde bleibt stecken“"],
  f:["Magen dreht sich um seine Achse (meist bei paraösophagealer Hiatushernie)", "Closed-Loop-Obstruktion", "Epigastrische Schmerzen und Schwellung", "Würgen ohne Erbrechen, Sonde nicht vorschiebbar", "Gefahr: Ischämie, Nekrose, Perforation"],
@@ -3895,7 +3895,7 @@ var BASE=[
  x:"tTG-IgA mit Gesamt-IgA (unter glutenhaltiger Kost), ggf. Endomysium-Antikörper; ÖGD mit Duodenalbiopsie (Marsh-Klassifikation); HLA-DQ2/DQ8 vor allem zum Ausschluss.",
  th:"Lebenslange, strikt glutenfreie Diät. Mängel substituieren (Eisen, Vitamin D, Folsäure, B12).",
  mk:"SHD: Serologie, Histologie, Diät-Ansprechen. Vor der Diagnostik nicht glutenfrei essen, sonst falsch negativ."},
-{id:"plantarfasz",n:"Plantarfasziitis (Plantarfasziopathie)",eig:"Plantarfasziitis, Plantarfasziose, Plantarfasziopathie, Fersensporn, Fersenschmerz, Windlass-Test, Anlaufschmerz, Tuber calcanei, Kalkaneus-Enthesopathie",g:2,
+{id:"plantarfasz",n:"Plantarfasziitis (Plantarfasziopathie)",eig:"Plantarfasziitis, Plantarfasziose, Plantarfasziopathie, Fersensporn, Fersenschmerz, Windlass-Test, Anlaufschmerz, Tuber calcanei, Kalkaneus-Enthesopathie",g:6,
  t:[T("Anlaufschmerz","Stechend unter der Ferse bei den ersten Schritten","anlaufschmerz fersenschmerz erste schritte morgens aufstehen ruhephase einlaufen stechend ferse belastung tagesverlauf"),T("Lokaler Druckschmerz am Fersenbein","Medialer Ansatz der Plantarfaszie (Tuber calcanei)","druckschmerz palpationsschmerz fersenbein tuber calcanei processus medialis plantarfaszie ansatz fersenvorderkante"),T("Positiver Windlass-Test","Großzehe passiv hoch, Schmerz an der Ferse","windlass-test windlass mechanismus dorsalextension großzehe provokationstest plantarfaszie sprunggelenk spannung")],
  m:["ADW","Anlaufschmerz · Druckschmerz · Windlass-Test; „ADW: Aufstehen – Drücken – Winde: Die Zehen hochbiegen spannt die Faszie wie eine Seilwinde und zieht am Anker (Fersenbein)“"],
  f:["Überlastung der Plantaraponeurose am Ansatz des Fersenbeins", "Schmerz bei Belastung nach Ruhe: Anlaufschmerz", "Palpationsschmerz am medialen Tuber calcanei", "Dorsalextension der Großzehe spannt die Faszie (Windlass)", "Klinische Diagnose; Dehnung, Einlagen, Belastungsanpassung"],
@@ -3904,7 +3904,7 @@ var BASE=[
  x:"Klinische Diagnose (Palpation am Tuber calcanei, Windlass-Test). Bildgebung nur bei atypischem Verlauf (Sonografie, MRT); im Röntgenbild findet sich oft ein Fersensporn als Begleitbefund.",
  th:"Konservativ: Dehnübungen (Achillessehne, plantare Weichteile), Nachtschienen, Einlagen bzw. Fersenpolster, angepasstes Schuhwerk, Belastungsanpassung. Bei Therapieresistenz fachärztliche Abklärung. Leitlinie prüfen.",
  mk:"ADW: Anlaufschmerz, Druckschmerz, Windlass. Windlass = Seilwinde: Zehen hoch, Faszie straff, Fersenschmerz."},
-{id:"rotator",n:"Rotatorenmanschettenruptur",eig:"Rotatorenmanschettenruptur, Rotatorenmanschette, Supraspinatussehne, Schulterschmerz, Painful Arc, SITS, Kraftverlust, Lag-Zeichen, Jobe-Test, Impingement, Schultersehnenriss",g:2,
+{id:"rotator",n:"Rotatorenmanschettenruptur",eig:"Rotatorenmanschettenruptur, Rotatorenmanschette, Supraspinatussehne, Schulterschmerz, Painful Arc, SITS, Kraftverlust, Lag-Zeichen, Jobe-Test, Impingement, Schultersehnenriss",g:6,
  t:[T("Schmerz","Belastungsabhängig, Painful Arc, nachts beim Liegen auf der Seite","schulterschmerz schmerz painful arc schmerzhafter bogen abduktion 60 120 nächtlicher ruheschmerz liegen auf der schulter belastungsabhängig impingement"),T("Kraftverlust","Arm abspreizen oder rotieren geschwächt","kraftverlust schwäche supraspinatus infraspinatus teres minor subscapularis abspreizen außenrotation innenrotation lag-zeichen"),T("Bewegungseinschränkung","Aktiv eingeschränkt, passiv meist frei","bewegungseinschränkung aktive beweglichkeit eingeschränkt heben drehen arm passive beweglichkeit frei pseudoparalyse")],
  m:["SKB","Schmerz · Kraftverlust · Bewegungseinschränkung (aktiv); „SKB: Wie ein gerissenes Kranseil – der Ausleger (Arm) hängt, das Gelenk lässt sich von Hand aber noch bewegen“"],
  f:["Degeneration oder Trauma: Riss einer oder mehrerer Sehnen (meist Supraspinatus)", "Schmerz: Painful Arc 60–120°, nächtlich beim Liegen auf der betroffenen Seite", "Kraftverlust: je nach Sehne Abduktion, Außen- oder Innenrotation", "Aktive Beweglichkeit ↓, passive meist frei", "Sonografie oder MRT; konservativ oder Rekonstruktion"],
@@ -3913,7 +3913,7 @@ var BASE=[
  x:"Klinische Untersuchung (Painful Arc, Jobe-Test, Lag-Zeichen, Lift-off- und Belly-Press-Test); Sonografie und MRT der Schulter. Asymptomatische Risse sind im Alter häufig, Befund stets mit der Klinik abgleichen.",
  th:"Konservativ: Analgesie, Physiotherapie (Kräftigung, Zentrierung des Humeruskopfs). Operative Rekonstruktion bei traumatischen oder großen Rupturen und bei jüngeren aktiven Patienten. Leitlinie prüfen.",
  mk:"SKB: Schmerz, Kraft, Beweglichkeit (aktiv). SITS: Supraspinatus, Infraspinatus, Teres minor, Subscapularis. Aktiv ↓ bei freier passiver Beweglichkeit: Sehnenriss; passiv ebenfalls ↓: Frozen Shoulder."},
-{id:"frozen",n:"Frozen Shoulder (Schultersteife)",eig:"Frozen Shoulder, Schultersteife, adhäsive Kapsulitis, Capsulitis adhaesiva, Periarthropathia humeroscapularis, Außenrotation, Nachtschmerz, Kapselmuster, Schultergelenkkapsel",g:2,
+{id:"frozen",n:"Frozen Shoulder (Schultersteife)",eig:"Frozen Shoulder, Schultersteife, adhäsive Kapsulitis, Capsulitis adhaesiva, Periarthropathia humeroscapularis, Außenrotation, Nachtschmerz, Kapselmuster, Schultergelenkkapsel",g:6,
  t:[T("Nacht- und Ruheschmerz","Zunehmend, Liegen auf der Schulter unmöglich","nachtschmerz ruheschmerz nächtlicher schulterschmerz schulter schmerz nacht schlafstörung zunehmend liegen auf der schulter"),T("Globale Einschränkung (aktiv und passiv)","Arm lässt sich auch passiv kaum bewegen","bewegungseinschränkung aktive passive beweglichkeit eingeschränkt schultersteife steif kapselmuster globale einsteifung flexion abduktion"),T("Verlust der Außenrotation","Kardinalsymptom: Arm nach außen drehen nicht möglich","außenrotation verlust kardinalsymptom eingeschränkt arm nach außen drehen hand hinter den kopf haare kämmen")],
  m:["NSA","Nachtschmerz · Steife (aktiv + passiv) · Außenrotation weg; „NSA: Die Kapsel schrumpft wie ein zu enger Pullover – zuerst klemmt der Arm beim Ausziehen (Außenrotation)“"],
  f:["Entzündung und Fibrose der Gelenkkapsel (adhäsive Kapsulitis)", "Kapsel schrumpft, Rotatorenintervall verdickt", "Nachtschmerz, aktive und passive Beweglichkeit ↓", "Außenrotation zuerst und am stärksten eingeschränkt", "Phasen: schmerzhaft · Steifigkeit · Erholung (selbstlimitierend, 1–3 Jahre)"],
@@ -3922,7 +3922,7 @@ var BASE=[
  x:"Klinisch: aktive und passive Beweglichkeit im Seitenvergleich, Außenrotation bei angelegtem Arm. Röntgen zum Ausschluss einer Omarthrose oder Verkalkung; MRT bzw. MR-Arthrografie bei unklarem Befund (Kapselverdickung, Subcoracoid-Triangle-Sign).",
  th:"Überwiegend konservativ und selbstlimitierend: Schmerztherapie, Physiotherapie und Eigenübungen im schmerzarmen Bereich; bei Therapieresistenz Infiltration, Hydrodilatation oder Arthrolyse. Leitlinie prüfen.",
  mk:"NSA: Nachtschmerz, Steife, Außenrotation weg. Passiv frei und aktiv schwach: Rotatorenmanschette. Passiv steif: Kapsel."},
-{id:"frozen2",n:"Frozen Shoulder (Assoziationen)",eig:"Frozen Shoulder, Schultersteife, adhäsive Kapsulitis, Diabetes mellitus, Schilddrüsenerkrankung, Hypothyreose, Fettstoffwechselstörung, sekundäre Frozen Shoulder, metabolische Faktoren",g:2,
+{id:"frozen2",n:"Frozen Shoulder (Assoziationen)",eig:"Frozen Shoulder, Schultersteife, adhäsive Kapsulitis, Diabetes mellitus, Schilddrüsenerkrankung, Hypothyreose, Fettstoffwechselstörung, sekundäre Frozen Shoulder, metabolische Faktoren",g:6,
  t:[T("Diabetes mellitus","Schulter friert bei Diabetes häufiger ein","diabetes mellitus zucker hyperglykämie typ 2 diabetiker frozen shoulder risiko"),T("Schilddrüsenerkrankung","Vor allem Hypothyreose","schilddrüse schilddrüsenerkrankung hypothyreose unterfunktion tsh autoimmunthyreopathie"),T("Fettstoffwechselstörung","Erhöhte Blutfette","fettstoffwechselstörung dyslipidämie cholesterin lipide triglyzeride hyperlipidämie")],
  m:["DSF","Diabetes · Schilddrüse · Fettstoffwechsel; „DSF: Die Schulter Friert“ – Stoffwechselerkrankungen fördern die Verklebung der Kapsel"],
  f:["Neben der primären (idiopathischen) Form gibt es sekundäre Formen", "Metabolische und endokrine Faktoren begünstigen die Kapselfibrose", "Diabetes mellitus: in etwa 10–20 % der Fälle", "Schilddrüse (v. a. Hypothyreose) und Fettstoffwechselstörungen", "Bei neu aufgetretener Frozen Shoulder an Grunderkrankungen denken"],
@@ -3967,7 +3967,7 @@ var BASE=[
  x:"Urinstatus (Leukozyturie, Bakteriurie, ggf. Nitrit) sowie zwingend Urinkultur zur Erreger- und Resistenzbestimmung; Blutbild, CRP, ggf. Procalcitonin; Sonografie zum Ausschluss komplizierender Faktoren (Harnstau, Stein).",
  th:"Antibiotikatherapie nach Leitlinie und Resistenzlage, Schmerz- und Fiebersenkung, Flüssigkeit; Harnabflusshindernis beseitigen. Bei Sepsiszeichen oder komplizierenden Faktoren stationär. Leitlinie prüfen.",
  mk:"FFK: Fieber, Flankenschmerz, Klopfschmerz. Frauen deutlich häufiger. Bei Schock, Sepsiszeichen oder Harnstau: Urosepsis, Notfall."},
-{id:"ischialgie",n:"Ischialgie (Sciatica)",eig:"Ischialgie, Ischias, Sciatica, Lumboischialgie, lumbosakrale Radikulopathie, Wurzelreizsyndrom, Bandscheibenvorfall, radikulärer Schmerz, Fußheberschwäche, Nervus ischiadicus, L5, S1",g:1,
+{id:"ischialgie",n:"Ischialgie (Sciatica)",eig:"Ischialgie, Ischias, Sciatica, Lumboischialgie, lumbosakrale Radikulopathie, Wurzelreizsyndrom, Bandscheibenvorfall, radikulärer Schmerz, Fußheberschwäche, Nervus ischiadicus, L5, S1",g:6,
  t:[T("Radikulärer Schmerz","Ziehend, stechend, elektrisierend, bis in den Fuß","radikulärer schmerz ischiasschmerz ausstrahlender schmerz bein gesäß oberschenkel rückseite unterschenkel fuß ziehend stechend elektrisierend lasègue"),T("Sensibilitätsstörung","Kribbeln, Taubheit im Dermatom","sensibilitätsstörung parästhesien hypästhesien kribbeln ameisenlaufen taubheit dermatom berührungsempfinden herabgesetzt"),T("Motorisches Defizit","Fußheber- oder Fußsenkerschwäche, Reflexe ↓","parese lähmung muskelschwäche kennmuskel fußheberschwäche fußsenkerschwäche fallfuß muskeleigenreflex abgeschwächt achillessehnenreflex")],
  m:["RSM","Radikulärer Schmerz · Sensibilität · Motorik; „RSM: Ein eingeklemmtes Stromkabel – erst Funken (Schmerz), dann Wackelkontakt (Kribbeln), zuletzt Ausfall (Parese)“"],
  f:["Wurzelkompression, meist Bandscheibenvorfall L4/5 oder L5/S1", "Reizung der Nervenwurzel (L4–S1)", "Schmerz entlang des Versorgungsgebiets des N. ischiadicus", "Sensible Ausfälle, dann motorische Ausfälle", "Klinik, Lasègue, bei Defiziten MRT"],
@@ -4363,7 +4363,7 @@ var DISC='<p class="disc">Lernhilfe für Fachpersonen. Sie ersetzt weder Leitlin
 
 /* ---------- Suche: Startseite und Treffer ---------- */
 function homeHTML(){
-  var l=all(),n={u:0,mp:0,g:[0,0,0,0,0,0],own:0};
+  var l=all(),n={u:0,mp:0,g:[0,0,0,0,0,0,0],own:0};
   l.forEach(function(d){if(d._u)n.u++;if(d.mp)n.mp++;if(d._gi<GROUPS.length)n.g[d._gi]++;if(d.custom&&!BASEIDS[d.id])n.own++});
   function tile(go,label,num,g){return '<button class="tile2" data-go="'+go+'"><span class="tt"><i class="dot g'+g+'"></i>'+esc(label)+'</span><span class="tn">'+num+'</span></button>'}
   var rc=loadRecent(),DEF=["Halsvenen dick","Miosis","Fieber","Nachtschweiß","Eiweiß im Urin"];
@@ -5327,7 +5327,7 @@ function sendFeedback(id,P){
   var last=0;try{last=+localStorage.getItem(FBK)||0}catch(e){}
   if(Date.now()-last<30000){fbErr("Bitte kurz warten, bevor du eine weitere Nachricht sendest.");return}
   var btn=$("#fbsend");btn.disabled=true;btn.textContent="Wird gesendet …";
-  var body={category:f.value,message:msg,contact:ct||null,card_id:id||null,card_name:P?P.n.slice(0,160):null,app_version:"v157"};
+  var body={category:f.value,message:msg,contact:ct||null,card_id:id||null,card_name:P?P.n.slice(0,160):null,app_version:"v158"};
   fetch(SB_URL+"/rest/v1/feedback",{method:"POST",headers:{"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(body)})
    .then(function(r){if(!r.ok)throw new Error("http "+r.status);try{localStorage.setItem(FBK,String(Date.now()))}catch(e){}fbDone()})
    .catch(function(){btn.disabled=false;btn.textContent="Senden";fbErr("Senden nicht möglich (keine Verbindung oder Dienst nicht erreichbar). Deine Nachricht bleibt erhalten, bitte später erneut versuchen.")});
