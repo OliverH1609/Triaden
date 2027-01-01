@@ -68,7 +68,7 @@
 #az{position:fixed;right:2px;width:28px;z-index:30;display:flex;flex-direction:column;background:var(--surface);border-radius:14px;box-shadow:0 2px 10px rgba(13,27,58,.12);padding:4px 0;touch-action:none;user-select:none;-webkit-user-select:none}
 #az[hidden],#azb[hidden]{display:none}
 #az button{flex:1;min-height:0;font:700 11.5px var(--fh);line-height:1;color:var(--fg);padding:0;text-align:center}
-#az button.off{color:var(--muted);opacity:.35}
+#az .azx{flex:0 0 auto;height:26px;display:flex;align-items:center;justify-content:center;color:var(--accent,var(--fg))}#az .azx svg{width:15px;height:15px}#az .azx[hidden]{display:none}#az .azx+button:not(.azx){margin-top:0}#az button.off{color:var(--muted);opacity:.35}
 #az button.on{background:var(--fg);color:var(--bg);border-radius:8px}
 #azb{position:fixed;right:44px;z-index:31;width:56px;height:56px;margin-top:-28px;border-radius:18px;display:flex;align-items:center;justify-content:center;background:var(--fg);color:var(--bg);font:700 28px var(--fh);pointer-events:none}
 body.wbaz #main{padding-right:36px}
@@ -625,7 +625,7 @@ html[data-fs] .brand h1{min-width:0}
 <h4>Rückmeldungen an den Host</h4>
 <p>Über „Feedback an den Host“ gesendete Nachrichten (Kategorie, Text, ggf. Bezug zur Karte und freiwillige E-Mail-Adresse) werden in einer Datenbank gespeichert und dem Host per E-Mail gemeldet. Sie dienen nur der Beantwortung und Weiterentwicklung der App. <b>Bitte keine Patientendaten, Namen oder identifizierbare Fallangaben eingeben.</b> Auf Wunsch werden Nachrichten gelöscht.</p>
 </div></details>
-      <p class="hint" style="text-align:center;margin:10px 0 0;font-size:11px">App-Version v159 · Daten: <span id="sbinfo">eingebaut</span></p>
+      <p class="hint" style="text-align:center;margin:10px 0 0;font-size:11px">App-Version v160 · Daten: <span id="sbinfo">eingebaut</span></p>
   </footer>
 </div>
 <nav id="tabs" class="tabbar" aria-label="Bereiche">
@@ -5166,27 +5166,31 @@ function azJump(l,y){
   if(!r)return;
   window.scrollTo({top:r.getBoundingClientRect().top+window.pageYOffset-azHead()-8,behavior:"instant"});
   azPlace();
-  Array.prototype.forEach.call(AZ.children,function(b){b.classList.toggle("on",b.textContent===l)});
+  Array.prototype.forEach.call(AZ.querySelectorAll("button:not(.azx)"),function(b){b.classList.toggle("on",b.textContent===l)});
   AZB.textContent=azKey(azName(r));AZB.style.top=y+"px";AZB.hidden=false;
-  clearTimeout(AZT);AZT=setTimeout(function(){AZB.hidden=true;Array.prototype.forEach.call(AZ.children,function(b){b.classList.remove("on")})},700);
+  clearTimeout(AZT);AZT=setTimeout(function(){AZB.hidden=true;Array.prototype.forEach.call(AZ.querySelectorAll("button"),function(b){b.classList.remove("on")})},700);
 }
 function azAt(e){
-  var bs=AZ.children,f=bs[0].getBoundingClientRect(),z=bs[bs.length-1].getBoundingClientRect();
+  var bs=AZ.querySelectorAll("button:not(.azx)"),f=bs[0].getBoundingClientRect(),z=bs[bs.length-1].getBoundingClientRect();
   var i=Math.floor((e.clientY-f.top)/((z.bottom-f.top)/bs.length));
   i=Math.max(0,Math.min(bs.length-1,i));
   azJump(bs[i].textContent,e.clientY);
 }
 function azInit(){
   AZ=document.createElement("div");AZ.id="az";AZ.setAttribute("role","navigation");AZ.setAttribute("aria-label","Alphabet");AZ.hidden=true;
+  [["home","Hauptmenü",'<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>'],["top","Zum Seitenanfang",'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/>']].forEach(function(a){
+    var b=document.createElement("button");b.type="button";b.className="azx";b.setAttribute("data-az",a[0]);b.setAttribute("aria-label",a[1]);b.title=a[1];
+    b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+a[2]+'</svg>';AZ.appendChild(b)});
   "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach(function(l){var b=document.createElement("button");b.type="button";b.textContent=l;AZ.appendChild(b)});
   AZB=document.createElement("div");AZB.id="azb";AZB.hidden=true;AZB.setAttribute("aria-hidden","true");
   document.body.appendChild(AZ);document.body.appendChild(AZB);
   var down=false;
-  AZ.addEventListener("pointerdown",function(e){down=true;e.preventDefault();try{AZ.setPointerCapture(e.pointerId)}catch(x){}azAt(e)});
+  function azAct(b){if(b.getAttribute("data-az")==="home")closeLib();else window.scrollTo({top:0,behavior:"instant"})}
+  AZ.addEventListener("pointerdown",function(e){var x=e.target.closest&&e.target.closest(".azx");if(x){e.preventDefault();azAct(x);return}down=true;e.preventDefault();try{AZ.setPointerCapture(e.pointerId)}catch(x){}azAt(e)});
   AZ.addEventListener("pointermove",function(e){if(down)azAt(e)});
   AZ.addEventListener("pointerup",function(){down=false});
   AZ.addEventListener("pointercancel",function(){down=false});
-  AZ.addEventListener("click",function(e){e.stopPropagation();if(e.detail===0&&e.target.tagName==="BUTTON"){var q=e.target.getBoundingClientRect();azJump(e.target.textContent,q.top+q.height/2)}});
+  AZ.addEventListener("click",function(e){e.stopPropagation();var x=e.target.closest&&e.target.closest(".azx");if(x&&e.detail===0){azAct(x);return}if(e.detail===0&&e.target.tagName==="BUTTON"&&!x){var q=e.target.getBoundingClientRect();azJump(e.target.textContent,q.top+q.height/2)}});
   window.addEventListener("scroll",azPlace,{passive:true});window.addEventListener("resize",azPlace);
 }
 function azSync(){
@@ -5195,7 +5199,8 @@ function azSync(){
   var rows=azRows(),on=azOn()&&Object.keys(rows).length>0&&(!sh||sh.hidden);
   AZ.hidden=!on;if(!on)AZB.hidden=true;
   document.body.classList.toggle("wbaz",azOn());
-  Array.prototype.forEach.call(AZ.children,function(b){b.classList.toggle("off",!rows[b.textContent])});
+  Array.prototype.forEach.call(AZ.querySelectorAll("button:not(.azx)"),function(b){b.classList.toggle("off",!rows[b.textContent])});
+  Array.prototype.forEach.call(AZ.querySelectorAll(".azx"),function(b){b.hidden=view!=="liste"});
   azPlace();
 }
 new MutationObserver(function(){requestAnimationFrame(azSync)}).observe(document.getElementById("main"),{childList:true,subtree:true});
@@ -5334,7 +5339,7 @@ function sendFeedback(id,P){
   var last=0;try{last=+localStorage.getItem(FBK)||0}catch(e){}
   if(Date.now()-last<30000){fbErr("Bitte kurz warten, bevor du eine weitere Nachricht sendest.");return}
   var btn=$("#fbsend");btn.disabled=true;btn.textContent="Wird gesendet …";
-  var body={category:f.value,message:msg,contact:ct||null,card_id:id||null,card_name:P?P.n.slice(0,160):null,app_version:"v159"};
+  var body={category:f.value,message:msg,contact:ct||null,card_id:id||null,card_name:P?P.n.slice(0,160):null,app_version:"v160"};
   fetch(SB_URL+"/rest/v1/feedback",{method:"POST",headers:{"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(body)})
    .then(function(r){if(!r.ok)throw new Error("http "+r.status);try{localStorage.setItem(FBK,String(Date.now()))}catch(e){}fbDone()})
    .catch(function(){btn.disabled=false;btn.textContent="Senden";fbErr("Senden nicht möglich (keine Verbindung oder Dienst nicht erreichbar). Deine Nachricht bleibt erhalten, bitte später erneut versuchen.")});
